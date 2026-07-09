@@ -1,0 +1,57 @@
+package com.example.demo.service.repository.model;
+
+ import jakarta.persistence.*;
+
+@Entity //This tags tells JPA that this class should be mapped to a table in db
+@Table(name = "book")
+public class BookEntity {
+
+    @Id //This marks the primary key of the db table.
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //Tells postgresql to generate unique value automatically,
+    //GenerationType.IDENTITY is auto increment generation.
+    private Long id;
+
+    @Column(nullable = false) //This indicates that the title column cannot be null.
+    private String title;
+    private String author;
+    private int pageNumber;
+
+    public BookEntity(String title, String author, int pageNumber) {
+        this.title = title;
+        this.author = author;
+        this.pageNumber = pageNumber;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public int getPageNumber() {
+        return pageNumber;
+    }
+
+    public void setPageNumber(int pageNumber) {
+        this.pageNumber = pageNumber;
+    }
+}
