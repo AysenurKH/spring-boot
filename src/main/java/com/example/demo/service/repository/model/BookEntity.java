@@ -23,6 +23,8 @@ public class BookEntity {
         this.pageNumber = pageNumber;
     }
 
+    public BookEntity(){}
+
     public Long getId() {
         return id;
     }

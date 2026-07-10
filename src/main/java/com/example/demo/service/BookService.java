@@ -3,6 +3,7 @@ import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
 
+import java.awt.print.Book;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,7 +16,7 @@ public class BookService {
         this.bookRepository = bookRepository;
     }
 
-    public BookEntity saveBook(BookEntity book) {
+    public BookEntity addBook(BookEntity book) {
         return bookRepository.save(book);
     }
 
@@ -30,5 +31,6 @@ public class BookService {
     public void deleteBookById(Long id) {
         bookRepository.deleteById(id);
     }
+
 
 }
