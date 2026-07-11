@@ -1,6 +1,7 @@
 package com.example.demo.service.repository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 
 /*
@@ -11,4 +12,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 
 public interface BookRepository extends JpaRepository<BookEntity, Long> {
+
+    @Query("select * from books where author = ?")
+    List<BookEntity> getAllBooksByAuthor(String author);
 }

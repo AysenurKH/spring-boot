@@ -3,8 +3,10 @@ import java.awt.print.Book;
 import java.util.List;
 import java.util.Optional;
 
+import com.example.demo.rest.model.BookDTO;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping("/books")
@@ -20,13 +22,26 @@ public class BookController {
     //GET REQUEST --> @GetMapping.
     @GetMapping
     public List<BookEntity> getAllBooks() {
-        return  bookService.getAllBooks();
+        return bookService.getAllBooks();
+    }
+
+    @RequestMapping("/view")
+    public String index() {
+        return "index.html";
     }
 
     //GET REQ: BY ID
     @GetMapping("/{id}")
-    public Optional<BookEntity> getBookById(@PathVariable Long id) {
-        return bookService.getBookById(id);
+    public ResponseEntity<BookDTO> getBookById(@PathVariable Long id) {
+        Optional<BookEntity> optionalBook = bookService.getBookById(id);
+
+        if(optionalBook.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+
+        BookEntity bookEntity = optionalBook.get();
+        BookDTO bookDTO = new BookDTO(bookEntity.getId(), bookEntity.getAuthor(), bookEntity.getTitle(), bookEntity.getPageNumber());
+        return ResponseEntity.ok(bookDTO);
     }
 
     //POST REQUEST --> @PostMapping.
