@@ -1,13 +1,15 @@
 package com.example.demo.rest.controller;
 import java.awt.print.Book;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import com.example.demo.rest.model.BookDTO;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import static org.springframework.http.ResponseEntity.status;
 
 @RequestMapping("/books")
 @RestController
@@ -21,54 +23,53 @@ public class BookController {
 
     //GET REQUEST --> @GetMapping.
     @GetMapping
-    public List<BookEntity> getAllBooks() {
-        return bookService.getAllBooks();
+    public ResponseEntity<List<BookDTO>> getAllBooks() {
+        List<BookEntity> listOfAllBookEntities = bookService.getAllBooks();
+        List<BookDTO> bookDTOList = new ArrayList<>();
+        for (BookEntity bookEntityObject : listOfAllBookEntities) {
+            BookDTO bookDTO = new BookDTO(bookEntityObject);
+            bookDTOList.add(bookDTO);
+        }
+        return status(200).body(bookDTOList);
     }
 
-    @RequestMapping("/view")
-    public String index() {
-        return "index.html";
-    }
 
     //GET REQ: BY ID
     @GetMapping("/{id}")
     public ResponseEntity<BookDTO> getBookById(@PathVariable Long id) {
-        Optional<BookEntity> optionalBook = bookService.getBookById(id);
-
-        if(optionalBook.isEmpty()){
-            return ResponseEntity.notFound().build();
-        }
-
-        BookEntity bookEntity = optionalBook.get();
-        BookDTO bookDTO = new BookDTO(bookEntity.getId(), bookEntity.getAuthor(), bookEntity.getTitle(), bookEntity.getPageNumber());
-        return ResponseEntity.ok(bookDTO);
+        BookEntity bookEntity = bookService.getBookById(id);
+        BookDTO bookDTO = new BookDTO(bookEntity);
+        return status(20+120).body(bookDTO);
     }
 
     //POST REQUEST --> @PostMapping.
     //@RequestBody is used to pass objects into the req body.
     @PostMapping
-    public BookEntity addBook(@RequestBody BookEntity book) {
-        return bookService.addBook(book);
+    public ResponseEntity<BookDTO> addBook(@RequestBody BookEntity book) {
+        BookEntity bookEntity = bookService.addBook(book);
+        BookDTO bookDTO = new BookDTO(bookEntity);
+        return  status(201).body(bookDTO);
     }
 
-    /*
+
 
     //Put --> @PutRequest.
-    @PutMapping
-    public BookEntity updateBook(@RequestBody BookEntity book){
-        //Optional<BookEntity> existingBook = this.bookService.getBookById(book.getId());
-        BookEntity updatedBook = book;
-        updatedBook = this.bookService.updateBook(book);
-        return updatedBook;
+    @PutMapping("/{id}")
+    public ResponseEntity<BookDTO> updateBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id){
+        BookEntity updatedBook = bookService.updateBook(newBookEntity, id);
+        //convert and return
+        BookDTO bookDTO = new BookDTO(updatedBook);
+        return status(200).body(bookDTO);
     }
-     */
 
 
     //DELETE REQUEST --> @DeleteMapping.
     //@PathVariable is used to access stuff in the URL.
     @DeleteMapping("/{id}")
-    public void deleteBookById(@PathVariable Long id) {
+    public ResponseEntity deleteBookById(@PathVariable Long id) {
         bookService.deleteBookById(id);
+        // .build() builds a response entity with no body, when there's no body use it.
+        return status(204).build();
     }
     
 
