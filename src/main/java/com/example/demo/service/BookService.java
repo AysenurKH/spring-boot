@@ -24,11 +24,7 @@ public class BookService {
         return listOfAllBookEntities;
     }
 
-    /**
-     *
-     */
 
-    //Why do we do this as "Optional" class?
     public BookEntity getBookById(Long id) {
         Optional<BookEntity> optionalBook = bookRepository.findById(id);
         /*
@@ -56,6 +52,8 @@ public class BookService {
         bookEntityToBeUpdated.setAuthor(newBookEntity.getAuthor());
         bookEntityToBeUpdated.setTitle(newBookEntity.getTitle());
         bookEntityToBeUpdated.setPageNumber(newBookEntity.getPageNumber());
+        bookEntityToBeUpdated.setPublicationYear(newBookEntity.getPublicationYear());
+        bookEntityToBeUpdated.setReadingStatus(newBookEntity.getReadingStatus());
 
         //from here on, the bookEntityToBeUpdated is the "new" book.
 
@@ -95,10 +93,20 @@ public class BookService {
         if(newBookEntity.getPageNumber() != 0) {
             existingBookEntity.setPageNumber(newBookEntity.getPageNumber());
         }
+        if(newBookEntity.getPublicationYear() != 0) {
+            existingBookEntity.setPublicationYear(newBookEntity.getPublicationYear());
+        }
+        if(newBookEntity.getReadingStatus() != null) {
+            existingBookEntity.setReadingStatus(newBookEntity.getReadingStatus());
+        }
 
         bookRepository.save(existingBookEntity);
         return existingBookEntity;
 
+    }
+
+    public void deleteAllBooks(){
+        bookRepository.deleteAll();
     }
 
 

@@ -79,6 +79,12 @@ public class BookController {
         // .build() builds a response entity with no body, when there's no body use it.
         return status(204).build();
     }
+
+    @DeleteMapping
+    public ResponseEntity deleteAllBooks() {
+        bookService.deleteAllBooks();
+        return status(204).build();
+    }
     
 
 }

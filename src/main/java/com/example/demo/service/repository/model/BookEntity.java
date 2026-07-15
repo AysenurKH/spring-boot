@@ -14,8 +14,17 @@ public class BookEntity {
 
     @Column(nullable = false) //This indicates that the title column cannot be null.
     private String title;
+
+    @Column(nullable = false)
     private String author;
+
+    @Column(nullable = false)
     private int pageNumber;
+
+    @Column(nullable = false)
+    private int publicationYear;
+
+    private String readingStatus;
 
     public BookEntity(String title, String author, int pageNumber) {
         this.title = title;
@@ -55,5 +64,21 @@ public class BookEntity {
 
     public void setPageNumber(int pageNumber) {
         this.pageNumber = pageNumber;
+    }
+
+    public int getPublicationYear() {
+        return publicationYear;
+    }
+
+    public void setPublicationYear(int publicationYear) {
+        this.publicationYear = publicationYear;
+    }
+
+    public String getReadingStatus() {
+        return readingStatus;
+    }
+
+    public void setReadingStatus(String readingStatus) {
+        this.readingStatus = readingStatus;
     }
 }
