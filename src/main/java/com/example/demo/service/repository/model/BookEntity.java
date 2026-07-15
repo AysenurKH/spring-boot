@@ -24,6 +24,7 @@ public class BookEntity {
     @Column(nullable = false)
     private int publicationYear;
 
+    // Intended to be "WANT TO READ, CURRENTLY READING, DID NOT FINISH, FINISHED, null"
     private String readingStatus;
 
     public BookEntity(String title, String author, int pageNumber) {
