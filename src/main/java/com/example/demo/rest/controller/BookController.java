@@ -1,8 +1,7 @@
 package com.example.demo.rest.controller;
-import java.awt.print.Book;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 import com.example.demo.rest.model.BookDTO;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
@@ -39,7 +38,7 @@ public class BookController {
     public ResponseEntity<BookDTO> getBookById(@PathVariable Long id) {
         BookEntity bookEntity = bookService.getBookById(id);
         BookDTO bookDTO = new BookDTO(bookEntity);
-        return status(20+120).body(bookDTO);
+        return status(20+180).body(bookDTO);
     }
 
     //POST REQUEST --> @PostMapping.
@@ -55,11 +54,20 @@ public class BookController {
 
     //Put --> @PutRequest.
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> updateBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id){
-        BookEntity updatedBook = bookService.updateBook(newBookEntity, id);
+    public ResponseEntity<BookDTO> replaceBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id){
+        BookEntity replacedBook = bookService.replaceBook(newBookEntity, id);
         //convert and return
-        BookDTO bookDTO = new BookDTO(updatedBook);
+        BookDTO bookDTO = new BookDTO(replacedBook);
         return status(200).body(bookDTO);
+    }
+
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<BookDTO> updateBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id) {
+        BookEntity updatedBook = bookService.updateBook(newBookEntity, id);
+        //convert to dto and return
+        BookDTO bookDTO = new BookDTO(updatedBook);
+        return status(200).body((bookDTO));
     }
 
 

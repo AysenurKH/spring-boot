@@ -1,11 +1,8 @@
 package com.example.demo.service;
-import com.example.demo.rest.model.BookDTO;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
 
-import java.awt.print.Book;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,12 +45,12 @@ public class BookService {
         bookRepository.deleteById(id);
     }
 
-    public BookEntity updateBook(BookEntity newBookEntity, Long oldBookId) {
+    public BookEntity replaceBook(BookEntity newBookEntity, Long oldBookId) {
         Optional<BookEntity> optionalBookToBeUpdated = bookRepository.findById(oldBookId);
         BookEntity bookEntityToBeUpdated = optionalBookToBeUpdated.orElseThrow();
 
         // if I don't touch the id field, will it be populated by the old Id
-        // therefore trigger an update instead of an insert?:
+        // therefore trigger an update instead of an insert?: ---> YES IT WILL BE!
 
         //bookEntityToBeUpdated.setId(newBookEntity.getId());
         bookEntityToBeUpdated.setAuthor(newBookEntity.getAuthor());
@@ -64,6 +61,44 @@ public class BookService {
 
         bookRepository.save(bookEntityToBeUpdated);
         return bookEntityToBeUpdated;
+    }
+
+    public BookEntity updateBook(BookEntity newBookEntity, Long id) {
+        Optional<BookEntity> optionalBook = bookRepository.findById(id);
+        BookEntity existingBookEntity = optionalBook.orElseThrow();
+
+        /**
+         * if(newBookEntity.getAuthor().equals(null)) {
+         *             existingBookEntity.setAuthor(newBookEntity.getAuthor());
+         *         }
+         *
+         *         Apparently this always evaluates to false because you cannot call
+         *         .equals() on a null without it throwing a null pointer exception.
+         *         Gotta use " != "
+         */
+
+        if (newBookEntity.getAuthor() != null) {
+            existingBookEntity.setAuthor(newBookEntity.getAuthor());
+        }
+        if(newBookEntity.getTitle() != null) {
+            existingBookEntity.setTitle(newBookEntity.getTitle());
+        }
+
+        /**
+         * if(newBookEntity.getPageNumber() != null)
+         * This one says the != cannot be applied to int. This is bc int is a primitive value so it can never be null.
+         * However in an HTTP request body, if an int field is empty, then it evaluates to int default value of 0.
+         * So I should check for 0, not null.
+         * - Apparently another option is to change int to Integer, but I feel like I don't need that; since a book
+         *   cannot be 0 pages in my case anyway.
+         */
+        if(newBookEntity.getPageNumber() != 0) {
+            existingBookEntity.setPageNumber(newBookEntity.getPageNumber());
+        }
+
+        bookRepository.save(existingBookEntity);
+        return existingBookEntity;
+
     }
 
 
