@@ -1,8 +1,10 @@
 package com.example.demo.service;
+import com.example.demo.rest.exceptions.BookNotFoundException;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
 
+import java.awt.print.Book;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,22 +35,26 @@ public class BookService {
          or throw an exception if Optional is empty.
          for converting from optional to the object you want.
          */
-        BookEntity bookEntity = optionalBook.orElseThrow();
+        BookEntity bookEntity = optionalBook.orElseThrow(() -> new BookNotFoundException(id));
         return bookEntity;
     }
 
     public void deleteBookById(Long id) {
+        if (!bookRepository.existsById(id)){
+            throw new BookNotFoundException(id);
+        }
         bookRepository.deleteById(id);
+
     }
 
     public BookEntity replaceBook(BookEntity newBookEntity, Long oldBookId) {
         Optional<BookEntity> optionalBookToBeUpdated = bookRepository.findById(oldBookId);
-        BookEntity bookEntityToBeUpdated = optionalBookToBeUpdated.orElseThrow();
+        BookEntity bookEntityToBeUpdated = optionalBookToBeUpdated.orElseThrow(() -> new BookNotFoundException(oldBookId));
 
         // if I don't touch the id field, will it be populated by the old Id
         // therefore trigger an update instead of an insert?: ---> YES IT WILL BE!
-
         //bookEntityToBeUpdated.setId(newBookEntity.getId());
+
         bookEntityToBeUpdated.setAuthor(newBookEntity.getAuthor());
         bookEntityToBeUpdated.setTitle(newBookEntity.getTitle());
         bookEntityToBeUpdated.setPageNumber(newBookEntity.getPageNumber());
@@ -63,7 +69,7 @@ public class BookService {
 
     public BookEntity updateBook(BookEntity newBookEntity, Long id) {
         Optional<BookEntity> optionalBook = bookRepository.findById(id);
-        BookEntity existingBookEntity = optionalBook.orElseThrow();
+        BookEntity existingBookEntity = optionalBook.orElseThrow(() -> new RuntimeException());
 
         /**
          * if(newBookEntity.getAuthor().equals(null)) {
