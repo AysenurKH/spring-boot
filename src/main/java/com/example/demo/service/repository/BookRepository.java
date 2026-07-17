@@ -15,4 +15,5 @@ public interface BookRepository extends JpaRepository<BookEntity, Long> {
 
 //    @Query("select * from books where author = ?")
 //    List<BookEntity> getAllBooksByAuthor(String author);
+    boolean existsByTitle(String title);
 }

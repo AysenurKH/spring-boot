@@ -1,6 +1,7 @@
 package com.example.demo.service;
 import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.BookNotFoundException;
+import com.example.demo.rest.exceptions.DuplicateBookException;
 import com.example.demo.rest.model.CreateBookDTORequestBody;
 import com.example.demo.rest.model.UpdateBookDTORequestBody;
 import com.example.demo.service.repository.BookRepository;
@@ -20,6 +21,10 @@ public class BookService {
     }
 
     public BookEntity addBook(CreateBookDTORequestBody book) {
+        if (bookRepository.existsByTitle(book.getTitle())) {
+            throw new DuplicateBookException();
+        }
+
         BookEntity bookEntityToBeAdded = new BookEntity(book);
         return bookRepository.save(bookEntityToBeAdded);
     }

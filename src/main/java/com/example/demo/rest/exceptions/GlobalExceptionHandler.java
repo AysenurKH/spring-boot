@@ -25,4 +25,30 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(404).body(errorResponse);
     }
+
+    @ExceptionHandler(DuplicateBookException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateBook(DuplicateBookException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                // status code: 200, 400
+                // reason phase: OK, NOT FOUND
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
+    @ExceptionHandler(AllFieldsOfRequestBodyEmptyException.class)
+    public ResponseEntity<ErrorResponse> handleAllFieldsOfRequestBodyEmpty(AllFieldsOfRequestBodyEmptyException exception) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return  ResponseEntity.status(400).body(errorResponse);
+    }
+
+
 }

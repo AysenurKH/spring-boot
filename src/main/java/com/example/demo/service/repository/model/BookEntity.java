@@ -13,7 +13,7 @@ public class BookEntity {
     //GenerationType.IDENTITY is auto increment generation.
     private Long id;
 
-    @Column(nullable = false) //This indicates that the title column cannot be null.
+    @Column(nullable = false, unique = true) //This indicates that the title column cannot be null and has to be unique.
     private String title;
 
     @Column(nullable = false)
