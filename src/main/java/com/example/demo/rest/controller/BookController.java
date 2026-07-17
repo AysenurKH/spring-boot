@@ -3,7 +3,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.example.demo.rest.model.BookDTO;
-import com.example.demo.rest.model.CreateBookDTORequest;
+import com.example.demo.rest.model.CreateBookDTORequestBody;
+import com.example.demo.rest.model.UpdateBookDTORequestBody;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +46,7 @@ public class BookController {
     //POST REQUEST --> @PostMapping.
     //@RequestBody is used to pass objects into the req body.
     @PostMapping
-    public ResponseEntity<BookDTO> addBook(@RequestBody CreateBookDTORequest book) {
+    public ResponseEntity<BookDTO> addBook(@RequestBody CreateBookDTORequestBody book) {
         BookEntity bookEntitySavedToDb = bookService.addBook(book);
         BookDTO bookDTO = new BookDTO(bookEntitySavedToDb);
         return  status(201).body(bookDTO);
@@ -55,17 +56,17 @@ public class BookController {
 
     //PUT --> @PutRequest.
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> replaceBook(@RequestBody CreateBookDTORequest newBookCreateBookDTORequest, @PathVariable Long id){
-        BookEntity replacedBook = bookService.replaceBook(newBookCreateBookDTORequest, id);
+    public ResponseEntity<BookDTO> replaceBook(@RequestBody CreateBookDTORequestBody newBookCreateBookDTORequestBody, @PathVariable Long id){
+        BookEntity replacedBook = bookService.replaceBook(newBookCreateBookDTORequestBody, id);
         //convert and return
         BookDTO bookDTO = new BookDTO(replacedBook);
         return status(200).body(bookDTO);
     }
 
-
+    //PATCH REQUEST --> @PatchMapping
     @PatchMapping("/{id}")
-    public ResponseEntity<BookDTO> updateBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id) {
-        BookEntity updatedBook = bookService.updateBook(newBookEntity, id);
+    public ResponseEntity<BookDTO> updateBook(@RequestBody UpdateBookDTORequestBody newUpdateBookDTORequestBody, @PathVariable Long id) {
+        BookEntity updatedBook = bookService.updateBook(newUpdateBookDTORequestBody, id);
         //convert to dto and return
         BookDTO bookDTO = new BookDTO(updatedBook);
         return status(200).body((bookDTO));

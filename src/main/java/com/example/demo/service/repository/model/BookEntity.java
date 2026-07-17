@@ -1,6 +1,6 @@
 package com.example.demo.service.repository.model;
 
- import com.example.demo.rest.model.CreateBookDTORequest;
+ import com.example.demo.rest.model.CreateBookDTORequestBody;
  import jakarta.persistence.*;
 
 @Entity //This tags tells JPA that this class should be mapped to a table in db
@@ -28,18 +28,20 @@ public class BookEntity {
     // Intended to be "WANT TO READ, CURRENTLY READING, DID NOT FINISH, FINISHED, null"
     private String readingStatus;
 
-    public BookEntity(String title, String author, int pageNumber) {
+    public BookEntity(String title, String author, int pageNumber, int publicationYear, String readingStatus) {
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
+        this.publicationYear = publicationYear;
+        this.readingStatus = readingStatus;
     }
 
-    public BookEntity(CreateBookDTORequest createBookDTORequest) {
-        this.title = createBookDTORequest.getTitle();
-        this.author = createBookDTORequest.getAuthor();
-        this.pageNumber= createBookDTORequest.getPageNumber();
-        this.publicationYear = createBookDTORequest.getPublicationYear();
-        this.readingStatus = createBookDTORequest.getReadingStatus();
+    public BookEntity(CreateBookDTORequestBody createBookDTORequestBody) {
+        this.title = createBookDTORequestBody.getTitle();
+        this.author = createBookDTORequestBody.getAuthor();
+        this.pageNumber= createBookDTORequestBody.getPageNumber();
+        this.publicationYear = createBookDTORequestBody.getPublicationYear();
+        this.readingStatus = createBookDTORequestBody.getReadingStatus();
     }
 
     public BookEntity(){}

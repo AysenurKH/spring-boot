@@ -1,8 +1,6 @@
 package com.example.demo.rest.model;
 
-import jakarta.persistence.Column;
-
-public class CreateBookDTORequest {
+public class CreateBookDTORequestBody {
 
     private Long id;
     private String title;

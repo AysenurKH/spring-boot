@@ -1,11 +1,12 @@
 package com.example.demo.service;
+import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.BookNotFoundException;
-import com.example.demo.rest.model.CreateBookDTORequest;
+import com.example.demo.rest.model.CreateBookDTORequestBody;
+import com.example.demo.rest.model.UpdateBookDTORequestBody;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
 
-import java.awt.print.Book;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,7 +19,7 @@ public class BookService {
         this.bookRepository = bookRepository;
     }
 
-    public BookEntity addBook(CreateBookDTORequest book) {
+    public BookEntity addBook(CreateBookDTORequestBody book) {
         BookEntity bookEntityToBeAdded = new BookEntity(book);
         return bookRepository.save(bookEntityToBeAdded);
     }
@@ -49,7 +50,7 @@ public class BookService {
 
     }
 
-    public BookEntity replaceBook(CreateBookDTORequest newBookCreateBookDTORequest, Long oldBookId) {
+    public BookEntity replaceBook(CreateBookDTORequestBody newBookCreateBookDTORequestBody, Long oldBookId) {
         Optional<BookEntity> optionalBookToBeUpdated = bookRepository.findById(oldBookId);
         BookEntity bookEntityToBeUpdated = optionalBookToBeUpdated.orElseThrow(() -> new BookNotFoundException(oldBookId));
 
@@ -57,11 +58,11 @@ public class BookService {
         // therefore trigger an update instead of an insert?: ---> YES IT WILL BE!
         //bookEntityToBeUpdated.setId(newBookEntity.getId());
 
-        bookEntityToBeUpdated.setAuthor(newBookCreateBookDTORequest.getAuthor());
-        bookEntityToBeUpdated.setTitle(newBookCreateBookDTORequest.getTitle());
-        bookEntityToBeUpdated.setPageNumber(newBookCreateBookDTORequest.getPageNumber());
-        bookEntityToBeUpdated.setPublicationYear(newBookCreateBookDTORequest.getPublicationYear());
-        bookEntityToBeUpdated.setReadingStatus(newBookCreateBookDTORequest.getReadingStatus());
+        bookEntityToBeUpdated.setAuthor(newBookCreateBookDTORequestBody.getAuthor());
+        bookEntityToBeUpdated.setTitle(newBookCreateBookDTORequestBody.getTitle());
+        bookEntityToBeUpdated.setPageNumber(newBookCreateBookDTORequestBody.getPageNumber());
+        bookEntityToBeUpdated.setPublicationYear(newBookCreateBookDTORequestBody.getPublicationYear());
+        bookEntityToBeUpdated.setReadingStatus(newBookCreateBookDTORequestBody.getReadingStatus());
 
         //from here on, the bookEntityToBeUpdated is the "new" book.
 
@@ -69,9 +70,9 @@ public class BookService {
         return bookEntityToBeUpdated;
     }
 
-    public BookEntity updateBook(BookEntity newBookEntity, Long id) {
+    public BookEntity updateBook(UpdateBookDTORequestBody newUpdateBookDTORequestBody, Long id) {
         Optional<BookEntity> optionalBook = bookRepository.findById(id);
-        BookEntity existingBookEntity = optionalBook.orElseThrow(() -> new RuntimeException());
+        BookEntity existingBookEntity = optionalBook.orElseThrow(() -> new BookNotFoundException(id));
 
         /**
          * if(newBookEntity.getAuthor().equals(null)) {
@@ -83,11 +84,21 @@ public class BookService {
          *         Gotta use " != "
          */
 
-        if (newBookEntity.getAuthor() != null) {
-            existingBookEntity.setAuthor(newBookEntity.getAuthor());
+        // If all fields in the req body are omitted then we throw an exception
+        if (newUpdateBookDTORequestBody.getAuthor() == null &&
+                newUpdateBookDTORequestBody.getTitle() == null &&
+                newUpdateBookDTORequestBody.getPageNumber() == 0 &&
+                newUpdateBookDTORequestBody.getPublicationYear() == 0 &&
+                newUpdateBookDTORequestBody.getReadingStatus() == null) {
+            throw new AllFieldsOfRequestBodyEmptyException();
         }
-        if(newBookEntity.getTitle() != null) {
-            existingBookEntity.setTitle(newBookEntity.getTitle());
+
+
+        if (newUpdateBookDTORequestBody.getAuthor() != null) {
+            existingBookEntity.setAuthor(newUpdateBookDTORequestBody.getAuthor());
+        }
+        if(newUpdateBookDTORequestBody.getTitle() != null) {
+            existingBookEntity.setTitle(newUpdateBookDTORequestBody.getTitle());
         }
 
         /**
@@ -98,14 +109,14 @@ public class BookService {
          * - Apparently another option is to change int to Integer, but I feel like I don't need that; since a book
          *   cannot be 0 pages in my case anyway.
          */
-        if(newBookEntity.getPageNumber() != 0) {
-            existingBookEntity.setPageNumber(newBookEntity.getPageNumber());
+        if(newUpdateBookDTORequestBody.getPageNumber() != 0) {
+            existingBookEntity.setPageNumber(newUpdateBookDTORequestBody.getPageNumber());
         }
-        if(newBookEntity.getPublicationYear() != 0) {
-            existingBookEntity.setPublicationYear(newBookEntity.getPublicationYear());
+        if(newUpdateBookDTORequestBody.getPublicationYear() != 0) {
+            existingBookEntity.setPublicationYear(newUpdateBookDTORequestBody.getPublicationYear());
         }
-        if(newBookEntity.getReadingStatus() != null) {
-            existingBookEntity.setReadingStatus(newBookEntity.getReadingStatus());
+        if(newUpdateBookDTORequestBody.getReadingStatus() != null) {
+            existingBookEntity.setReadingStatus(newUpdateBookDTORequestBody.getReadingStatus());
         }
 
         bookRepository.save(existingBookEntity);

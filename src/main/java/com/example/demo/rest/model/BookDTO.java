@@ -6,13 +6,15 @@ public record BookDTO(
         Long id,
         String author,
         String title,
-        int pageNumber) {
+        int pageNumber,
+        int publicationYear,
+        String readingStatus) {
 
     public BookDTO(BookEntity bookEntity) {
-        this(bookEntity.getId(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber());
+        this(bookEntity.getId(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber(), bookEntity.getPublicationYear(), bookEntity.getReadingStatus());
     }
 
-    public BookDTO(CreateBookDTORequest createBookDTORequest) {
-        this(createBookDTORequest.getId(), createBookDTORequest.getAuthor(),createBookDTORequest.getTitle(),createBookDTORequest.getPageNumber());
+    public BookDTO(CreateBookDTORequestBody createBookDTORequestBody) {
+        this(createBookDTORequestBody.getId(), createBookDTORequestBody.getAuthor(), createBookDTORequestBody.getTitle(), createBookDTORequestBody.getPageNumber(), createBookDTORequestBody.getPublicationYear(), createBookDTORequestBody.getReadingStatus());
     }
 }
