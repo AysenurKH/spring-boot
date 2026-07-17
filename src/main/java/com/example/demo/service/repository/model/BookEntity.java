@@ -1,5 +1,6 @@
 package com.example.demo.service.repository.model;
 
+ import com.example.demo.rest.model.CreateBookDTORequest;
  import jakarta.persistence.*;
 
 @Entity //This tags tells JPA that this class should be mapped to a table in db
@@ -31,6 +32,14 @@ public class BookEntity {
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
+    }
+
+    public BookEntity(CreateBookDTORequest createBookDTORequest) {
+        this.title = createBookDTORequest.getTitle();
+        this.author = createBookDTORequest.getAuthor();
+        this.pageNumber= createBookDTORequest.getPageNumber();
+        this.publicationYear = createBookDTORequest.getPublicationYear();
+        this.readingStatus = createBookDTORequest.getReadingStatus();
     }
 
     public BookEntity(){}

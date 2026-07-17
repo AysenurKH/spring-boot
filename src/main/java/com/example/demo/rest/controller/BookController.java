@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.example.demo.rest.model.BookDTO;
+import com.example.demo.rest.model.CreateBookDTORequest;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.http.ResponseEntity;
@@ -44,18 +45,18 @@ public class BookController {
     //POST REQUEST --> @PostMapping.
     //@RequestBody is used to pass objects into the req body.
     @PostMapping
-    public ResponseEntity<BookDTO> addBook(@RequestBody BookEntity book) {
-        BookEntity bookEntity = bookService.addBook(book);
-        BookDTO bookDTO = new BookDTO(bookEntity);
+    public ResponseEntity<BookDTO> addBook(@RequestBody CreateBookDTORequest book) {
+        BookEntity bookEntitySavedToDb = bookService.addBook(book);
+        BookDTO bookDTO = new BookDTO(bookEntitySavedToDb);
         return  status(201).body(bookDTO);
     }
 
 
 
-    //Put --> @PutRequest.
+    //PUT --> @PutRequest.
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> replaceBook(@RequestBody BookEntity newBookEntity, @PathVariable Long id){
-        BookEntity replacedBook = bookService.replaceBook(newBookEntity, id);
+    public ResponseEntity<BookDTO> replaceBook(@RequestBody CreateBookDTORequest newBookCreateBookDTORequest, @PathVariable Long id){
+        BookEntity replacedBook = bookService.replaceBook(newBookCreateBookDTORequest, id);
         //convert and return
         BookDTO bookDTO = new BookDTO(replacedBook);
         return status(200).body(bookDTO);

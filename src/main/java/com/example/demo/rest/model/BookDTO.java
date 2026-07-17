@@ -11,4 +11,8 @@ public record BookDTO(
     public BookDTO(BookEntity bookEntity) {
         this(bookEntity.getId(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber());
     }
+
+    public BookDTO(CreateBookDTORequest createBookDTORequest) {
+        this(createBookDTORequest.getId(), createBookDTORequest.getAuthor(),createBookDTORequest.getTitle(),createBookDTORequest.getPageNumber());
+    }
 }

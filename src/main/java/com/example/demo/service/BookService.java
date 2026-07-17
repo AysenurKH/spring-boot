@@ -1,5 +1,6 @@
 package com.example.demo.service;
 import com.example.demo.rest.exceptions.BookNotFoundException;
+import com.example.demo.rest.model.CreateBookDTORequest;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,9 @@ public class BookService {
         this.bookRepository = bookRepository;
     }
 
-    public BookEntity addBook(BookEntity book) {
-        return bookRepository.save(book);
+    public BookEntity addBook(CreateBookDTORequest book) {
+        BookEntity bookEntityToBeAdded = new BookEntity(book);
+        return bookRepository.save(bookEntityToBeAdded);
     }
 
     public List<BookEntity> getAllBooks() {
@@ -47,7 +49,7 @@ public class BookService {
 
     }
 
-    public BookEntity replaceBook(BookEntity newBookEntity, Long oldBookId) {
+    public BookEntity replaceBook(CreateBookDTORequest newBookCreateBookDTORequest, Long oldBookId) {
         Optional<BookEntity> optionalBookToBeUpdated = bookRepository.findById(oldBookId);
         BookEntity bookEntityToBeUpdated = optionalBookToBeUpdated.orElseThrow(() -> new BookNotFoundException(oldBookId));
 
@@ -55,11 +57,11 @@ public class BookService {
         // therefore trigger an update instead of an insert?: ---> YES IT WILL BE!
         //bookEntityToBeUpdated.setId(newBookEntity.getId());
 
-        bookEntityToBeUpdated.setAuthor(newBookEntity.getAuthor());
-        bookEntityToBeUpdated.setTitle(newBookEntity.getTitle());
-        bookEntityToBeUpdated.setPageNumber(newBookEntity.getPageNumber());
-        bookEntityToBeUpdated.setPublicationYear(newBookEntity.getPublicationYear());
-        bookEntityToBeUpdated.setReadingStatus(newBookEntity.getReadingStatus());
+        bookEntityToBeUpdated.setAuthor(newBookCreateBookDTORequest.getAuthor());
+        bookEntityToBeUpdated.setTitle(newBookCreateBookDTORequest.getTitle());
+        bookEntityToBeUpdated.setPageNumber(newBookCreateBookDTORequest.getPageNumber());
+        bookEntityToBeUpdated.setPublicationYear(newBookCreateBookDTORequest.getPublicationYear());
+        bookEntityToBeUpdated.setReadingStatus(newBookCreateBookDTORequest.getReadingStatus());
 
         //from here on, the bookEntityToBeUpdated is the "new" book.
 
