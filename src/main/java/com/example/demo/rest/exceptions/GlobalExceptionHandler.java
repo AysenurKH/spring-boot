@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
-
+//@RestControllerAdvice is like magic that tells spring to do whatever is defined here "handleBookNotFound" if a BookNotFoundException is thrown
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
