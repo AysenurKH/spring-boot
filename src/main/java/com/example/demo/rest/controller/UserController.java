@@ -1,7 +1,10 @@
 package com.example.demo.rest.controller;
 
+import com.example.demo.rest.model.user.CreateUserDTORequestBody;
+import com.example.demo.rest.model.user.UpdateUserDTORequestBody;
 import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.UserService;
+import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,8 +44,27 @@ public class UserController {
     }
 
     // POST
+    @PostMapping
+    public ResponseEntity<UserDTO> addUser(@RequestBody CreateUserDTORequestBody createUserDTORequestBody){
+        UserEntity userEntity = userService.addUser(createUserDTORequestBody);
+        UserDTO userDTO = new UserDTO(userEntity);
+        return status(201).body(userDTO);
+    }
     // PATCH
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserDTO> updateUser(@RequestBody UpdateUserDTORequestBody updateUserDTORequestBody, @PathVariable Long id){
+        UserEntity updatedUser = userService.updateUser(updateUserDTORequestBody, id);
+        UserDTO userDTO = new UserDTO(updatedUser);
+        return status(200).body(userDTO);
+    }
+
     // PUT
+    @PutMapping("/{id}")
+    public ResponseEntity<UserDTO> replaceUser(@RequestBody CreateUserDTORequestBody createUserDTORequestBody, @PathVariable Long id){
+        UserEntity updatedUser = userService.replaceUser(createUserDTORequestBody, id);
+        UserDTO userDTO = new UserDTO(updatedUser);
+        return status(200).body(userDTO);
+    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUserById(@PathVariable Long id){

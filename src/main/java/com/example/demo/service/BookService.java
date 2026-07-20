@@ -1,5 +1,5 @@
 package com.example.demo.service;
-import com.example.demo.rest.exceptions.book.AllFieldsOfRequestBodyEmptyException;
+import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.book.DuplicateBookException;
 import com.example.demo.rest.model.book.CreateBookDTORequestBody;

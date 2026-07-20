@@ -1,6 +1,11 @@
 package com.example.demo.service;
 
+import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
+import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
+import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
+import com.example.demo.rest.model.user.CreateUserDTORequestBody;
+import com.example.demo.rest.model.user.UpdateUserDTORequestBody;
 import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
@@ -29,6 +34,61 @@ public class UserService  {
         UserEntity userEntity = optionalUserEntity.orElseThrow( () -> new UserNotFoundException(id));
         return  userEntity;
 
+    }
+
+    public UserEntity addUser(CreateUserDTORequestBody user){
+
+        //check for duplicate by email and username
+        if(userRepository.existsByUsername(user.getUsername())){
+            throw new DuplicateUserByUsernameException(user.getUsername());
+        }
+
+        if(userRepository.existsByEmail(user.getEmail())){
+            throw new DuplicateUserByEmailException(user.getEmail());
+        }
+
+        UserEntity userEntity = new UserEntity(user);
+        return userRepository.save(userEntity);
+    }
+
+    public UserEntity replaceUser(CreateUserDTORequestBody newUserCreateUserDTORequestBody, Long oldUserId){
+        Optional<UserEntity> optionalUserEntity = userRepository.findById(oldUserId);
+        UserEntity userEntity = optionalUserEntity.orElseThrow(() -> new UserNotFoundException(oldUserId));
+
+        userEntity.setUsername(newUserCreateUserDTORequestBody.getUsername());
+        userEntity.setEmail(newUserCreateUserDTORequestBody.getEmail());
+        userEntity.setPassword(newUserCreateUserDTORequestBody.getPassword());
+
+        // userEntity is updated:
+        userRepository.save(userEntity);
+        return  userEntity;
+    }
+
+    public UserEntity updateUser(UpdateUserDTORequestBody newUserFields, Long id) {
+        Optional<UserEntity> optionalUser = userRepository.findById(id);
+        UserEntity userEntity = optionalUser.orElseThrow(() -> new UserNotFoundException(id));
+
+        // all fields in req. body are omitted:
+        if(newUserFields.getUsername() == null &&
+        newUserFields.getEmail() == null &&
+        newUserFields.getPassword() == null){
+            throw new AllFieldsOfRequestBodyEmptyException();
+        }
+
+        // check for null values in the request body:
+        if(newUserFields.getUsername() != null){
+            userEntity.setUsername(newUserFields.getUsername());
+        }
+        if(newUserFields.getPassword() != null){
+            userEntity.setPassword(newUserFields.getPassword());
+        }
+        if(newUserFields.getEmail() != null){
+            userEntity.setEmail(newUserFields.getEmail());
+        }
+
+        //save the updated entity to DB:
+        userRepository.save(userEntity);
+        return userEntity;
     }
 
     public void deleteUserById(Long id){

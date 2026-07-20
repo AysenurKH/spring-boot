@@ -1,4 +1,4 @@
-package com.example.demo.rest.exceptions.book;
+package com.example.demo.rest.exceptions;
 
 public class AllFieldsOfRequestBodyEmptyException extends RuntimeException {
 

@@ -1,7 +1,8 @@
 package com.example.demo.rest.exceptions;
-import com.example.demo.rest.exceptions.book.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.book.DuplicateBookException;
+import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
+import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -70,6 +71,28 @@ public class GlobalExceptionHandler {
                 exception.getMessage()
         );
         return ResponseEntity.status(404).body(errorResponse);
+    }
+
+    @ExceptionHandler(DuplicateUserByUsernameException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateUserByUsername(DuplicateUserByUsernameException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
+    @ExceptionHandler(DuplicateUserByEmailException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateUserByEmail(DuplicateUserByEmailException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONTINUE.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(409).body(errorResponse);
     }
 
 }

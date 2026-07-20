@@ -11,4 +11,8 @@ public record UserDTO(
     public UserDTO(UserEntity userEntity){
         this(userEntity.getId(), userEntity.getUsername(), userEntity.getEmail(), userEntity.getPassword());
     }
+
+    public UserDTO(CreateUserDTORequestBody createUserDTORequestBody){
+        this(createUserDTORequestBody.getId(), createUserDTORequestBody.getUsername(), createUserDTORequestBody.getEmail(), createUserDTORequestBody.getPassword());
+    }
 }
