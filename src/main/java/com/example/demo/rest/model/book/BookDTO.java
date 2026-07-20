@@ -1,4 +1,4 @@
-package com.example.demo.rest.model;
+package com.example.demo.rest.model.book;
 
 import com.example.demo.service.repository.model.BookEntity;
 

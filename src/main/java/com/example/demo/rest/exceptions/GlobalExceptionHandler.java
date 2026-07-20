@@ -1,6 +1,9 @@
 package com.example.demo.rest.exceptions;
+import com.example.demo.rest.exceptions.book.AllFieldsOfRequestBodyEmptyException;
+import com.example.demo.rest.exceptions.book.BookNotFoundException;
+import com.example.demo.rest.exceptions.book.DuplicateBookException;
+import com.example.demo.rest.exceptions.user.UserNotFoundException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -9,6 +12,10 @@ import java.time.Instant;
 //@RestControllerAdvice is like magic that tells spring to do whatever is defined here "handleBookNotFound" if a BookNotFoundException is thrown
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    // --------------------
+    //       BOOK
+    // --------------------
 
     @ExceptionHandler(BookNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleBookNotFound(BookNotFoundException exception) {
@@ -50,5 +57,19 @@ public class GlobalExceptionHandler {
         return  ResponseEntity.status(400).body(errorResponse);
     }
 
+    // --------------------
+    //       USER
+    // --------------------
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleUserNotFound(UserNotFoundException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
 
 }

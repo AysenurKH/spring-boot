@@ -1,6 +1,6 @@
 package com.example.demo.service.repository.model;
 
- import com.example.demo.rest.model.CreateBookDTORequestBody;
+ import com.example.demo.rest.model.book.CreateBookDTORequestBody;
  import jakarta.persistence.*;
 
 @Entity //This tags tells JPA that this class should be mapped to a table in db

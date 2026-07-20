@@ -1,4 +1,4 @@
-package com.example.demo.rest.exceptions;
+package com.example.demo.rest.exceptions.book;
 
 public class DuplicateBookException extends RuntimeException {
     public DuplicateBookException() {

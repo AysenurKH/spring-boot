@@ -2,9 +2,9 @@ package com.example.demo.rest.controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.example.demo.rest.model.BookDTO;
-import com.example.demo.rest.model.CreateBookDTORequestBody;
-import com.example.demo.rest.model.UpdateBookDTORequestBody;
+import com.example.demo.rest.model.book.BookDTO;
+import com.example.demo.rest.model.book.CreateBookDTORequestBody;
+import com.example.demo.rest.model.book.UpdateBookDTORequestBody;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.http.ResponseEntity;
@@ -76,14 +76,14 @@ public class BookController {
     //DELETE REQUEST --> @DeleteMapping.
     //@PathVariable is used to access stuff in the URL.
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteBookById(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteBookById(@PathVariable Long id) {
         bookService.deleteBookById(id);
         // .build() builds a response entity with no body, when there's no body use it.
         return status(204).build();
     }
 
     @DeleteMapping
-    public ResponseEntity deleteAllBooks() {
+    public ResponseEntity<Void> deleteAllBooks() {
         bookService.deleteAllBooks();
         return status(204).build();
     }

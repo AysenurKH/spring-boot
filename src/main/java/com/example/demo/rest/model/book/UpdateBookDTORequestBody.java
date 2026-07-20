@@ -1,4 +1,4 @@
-package com.example.demo.rest.model;
+package com.example.demo.rest.model.book;
 
 public class UpdateBookDTORequestBody {
 

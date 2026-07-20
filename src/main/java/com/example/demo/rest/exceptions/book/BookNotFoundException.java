@@ -1,5 +1,4 @@
-package com.example.demo.rest.exceptions;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+package com.example.demo.rest.exceptions.book;
 
 public class BookNotFoundException extends RuntimeException{
 

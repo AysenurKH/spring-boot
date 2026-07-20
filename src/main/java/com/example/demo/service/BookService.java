@@ -1,9 +1,9 @@
 package com.example.demo.service;
-import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
-import com.example.demo.rest.exceptions.BookNotFoundException;
-import com.example.demo.rest.exceptions.DuplicateBookException;
-import com.example.demo.rest.model.CreateBookDTORequestBody;
-import com.example.demo.rest.model.UpdateBookDTORequestBody;
+import com.example.demo.rest.exceptions.book.AllFieldsOfRequestBodyEmptyException;
+import com.example.demo.rest.exceptions.book.BookNotFoundException;
+import com.example.demo.rest.exceptions.book.DuplicateBookException;
+import com.example.demo.rest.model.book.CreateBookDTORequestBody;
+import com.example.demo.rest.model.book.UpdateBookDTORequestBody;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
