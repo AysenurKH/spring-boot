@@ -4,10 +4,7 @@ import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.UserService;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +38,22 @@ public class UserController {
         UserEntity userEntity = userService.getUserById(id);
         UserDTO userDTO = new UserDTO(userEntity);
         return status(200).body(userDTO);
+    }
+
+    // POST
+    // PATCH
+    // PUT
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUserById(@PathVariable Long id){
+        userService.deleteUserById(id);
+        return status(204).build();
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteAllUsers(){
+        userService.deleteAllUsers();
+        return status(204).build();
     }
 
 }

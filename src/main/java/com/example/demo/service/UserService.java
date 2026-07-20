@@ -30,4 +30,15 @@ public class UserService  {
         return  userEntity;
 
     }
+
+    public void deleteUserById(Long id){
+        if(!userRepository.existsById(id)){
+            throw new UserNotFoundException(id);
+        }
+        userRepository.deleteById(id);
+    }
+
+    public void deleteAllUsers(){
+        userRepository.deleteAll();
+    }
 }
