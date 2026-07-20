@@ -9,6 +9,7 @@ import com.example.demo.rest.model.user.UpdateUserDTORequestBody;
 import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.swing.text.html.Option;
@@ -19,9 +20,12 @@ import java.util.Optional;
 public class UserService  {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    UserService(UserRepository userRepository){
+
+    UserService(UserRepository userRepository, PasswordEncoder passwordEncoder){
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<UserEntity> getAllUsers(){
@@ -55,9 +59,12 @@ public class UserService  {
         Optional<UserEntity> optionalUserEntity = userRepository.findById(oldUserId);
         UserEntity userEntity = optionalUserEntity.orElseThrow(() -> new UserNotFoundException(oldUserId));
 
+        String hashedPassword = passwordEncoder.encode(newUserCreateUserDTORequestBody.getPassword());
+        newUserCreateUserDTORequestBody.setPassword(hashedPassword);
+
         userEntity.setUsername(newUserCreateUserDTORequestBody.getUsername());
         userEntity.setEmail(newUserCreateUserDTORequestBody.getEmail());
-        userEntity.setPassword(newUserCreateUserDTORequestBody.getPassword());
+        userEntity.setPassword(hashedPassword);
 
         // userEntity is updated:
         userRepository.save(userEntity);
@@ -80,7 +87,9 @@ public class UserService  {
             userEntity.setUsername(newUserFields.getUsername());
         }
         if(newUserFields.getPassword() != null){
-            userEntity.setPassword(newUserFields.getPassword());
+            // hash password:
+            String hashedPassword = passwordEncoder.encode(newUserFields.getPassword());
+            userEntity.setPassword(hashedPassword);
         }
         if(newUserFields.getEmail() != null){
             userEntity.setEmail(newUserFields.getEmail());

@@ -7,6 +7,7 @@ import com.example.demo.service.UserService;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -19,9 +20,11 @@ import static org.springframework.http.ResponseEntity.status;
 public class UserController {
 
     private final UserService userService;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserController(UserService userService){
+    public UserController(UserService userService, PasswordEncoder passwordEncoder){
         this.userService = userService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @GetMapping
@@ -46,6 +49,8 @@ public class UserController {
     // POST
     @PostMapping
     public ResponseEntity<UserDTO> addUser(@RequestBody CreateUserDTORequestBody createUserDTORequestBody){
+        String hashedPassword = passwordEncoder.encode(createUserDTORequestBody.getPassword());
+        createUserDTORequestBody.setPassword(hashedPassword);
         UserEntity userEntity = userService.addUser(createUserDTORequestBody);
         UserDTO userDTO = new UserDTO(userEntity);
         return status(201).body(userDTO);
@@ -53,6 +58,8 @@ public class UserController {
     // PATCH
     @PatchMapping("/{id}")
     public ResponseEntity<UserDTO> updateUser(@RequestBody UpdateUserDTORequestBody updateUserDTORequestBody, @PathVariable Long id){
+        String hashedPassword = passwordEncoder.encode(updateUserDTORequestBody.getPassword());
+        updateUserDTORequestBody.setPassword(hashedPassword);
         UserEntity updatedUser = userService.updateUser(updateUserDTORequestBody, id);
         UserDTO userDTO = new UserDTO(updatedUser);
         return status(200).body(userDTO);

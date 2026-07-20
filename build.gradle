@@ -27,6 +27,9 @@ dependencies {
 	//Spring validation:
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 
+	//Bcrypt for password hashing:
+	implementation 'org.springframework.security:spring-security-crypto'
+
 	//Db:
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	runtimeOnly 'org.postgresql:postgresql'
