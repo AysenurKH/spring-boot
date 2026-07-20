@@ -7,7 +7,6 @@ public class UpdateBookDTORequestBody {
     private String author;
     private int pageNumber;
     private int publicationYear;
-    private String readingStatus;
 
     public Long getId() {
         return id;
@@ -49,11 +48,4 @@ public class UpdateBookDTORequestBody {
         this.publicationYear = publicationYear;
     }
 
-    public String getReadingStatus() {
-        return readingStatus;
-    }
-
-    public void setReadingStatus(String readingStatus) {
-        this.readingStatus = readingStatus;
-    }
 }

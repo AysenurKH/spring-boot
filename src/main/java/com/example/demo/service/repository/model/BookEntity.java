@@ -25,15 +25,12 @@ public class BookEntity {
     @Column(nullable = false)
     private int publicationYear;
 
-    // Intended to be "WANT TO READ, CURRENTLY READING, DID NOT FINISH, FINISHED, null"
-    private String readingStatus;
 
-    public BookEntity(String title, String author, int pageNumber, int publicationYear, String readingStatus) {
+    public BookEntity(String title, String author, int pageNumber, int publicationYear) {
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
         this.publicationYear = publicationYear;
-        this.readingStatus = readingStatus;
     }
 
     public BookEntity(CreateBookDTORequestBody createBookDTORequestBody) {
@@ -41,7 +38,6 @@ public class BookEntity {
         this.author = createBookDTORequestBody.getAuthor();
         this.pageNumber= createBookDTORequestBody.getPageNumber();
         this.publicationYear = createBookDTORequestBody.getPublicationYear();
-        this.readingStatus = createBookDTORequestBody.getReadingStatus();
     }
 
     public BookEntity(){}
@@ -86,11 +82,4 @@ public class BookEntity {
         this.publicationYear = publicationYear;
     }
 
-    public String getReadingStatus() {
-        return readingStatus;
-    }
-
-    public void setReadingStatus(String readingStatus) {
-        this.readingStatus = readingStatus;
-    }
 }

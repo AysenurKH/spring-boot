@@ -7,7 +7,6 @@ public class CreateBookDTORequestBody {
     private String author;
     private int pageNumber;
     private int publicationYear;
-    private String readingStatus;
 
 
     public Long getId() {
@@ -40,14 +39,6 @@ public class CreateBookDTORequestBody {
 
     public void setPageNumber(int pageNumber) {
         this.pageNumber = pageNumber;
-    }
-
-    public String getReadingStatus() {
-        return readingStatus;
-    }
-
-    public void setReadingStatus(String readingStatus) {
-        this.readingStatus = readingStatus;
     }
 
     public int getPublicationYear() {

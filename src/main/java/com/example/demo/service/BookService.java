@@ -67,7 +67,6 @@ public class BookService {
         bookEntityToBeUpdated.setTitle(newBookCreateBookDTORequestBody.getTitle());
         bookEntityToBeUpdated.setPageNumber(newBookCreateBookDTORequestBody.getPageNumber());
         bookEntityToBeUpdated.setPublicationYear(newBookCreateBookDTORequestBody.getPublicationYear());
-        bookEntityToBeUpdated.setReadingStatus(newBookCreateBookDTORequestBody.getReadingStatus());
 
         //from here on, the bookEntityToBeUpdated is the "new" book.
 
@@ -93,8 +92,7 @@ public class BookService {
         if (newUpdateBookDTORequestBody.getAuthor() == null &&
                 newUpdateBookDTORequestBody.getTitle() == null &&
                 newUpdateBookDTORequestBody.getPageNumber() == 0 &&
-                newUpdateBookDTORequestBody.getPublicationYear() == 0 &&
-                newUpdateBookDTORequestBody.getReadingStatus() == null) {
+                newUpdateBookDTORequestBody.getPublicationYear() == 0) {
             throw new AllFieldsOfRequestBodyEmptyException();
         }
 
@@ -119,9 +117,6 @@ public class BookService {
         }
         if(newUpdateBookDTORequestBody.getPublicationYear() != 0) {
             existingBookEntity.setPublicationYear(newUpdateBookDTORequestBody.getPublicationYear());
-        }
-        if(newUpdateBookDTORequestBody.getReadingStatus() != null) {
-            existingBookEntity.setReadingStatus(newUpdateBookDTORequestBody.getReadingStatus());
         }
 
         bookRepository.save(existingBookEntity);

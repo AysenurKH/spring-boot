@@ -5,7 +5,8 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.BatchSize;
 
 @Entity
-@Table(name = "user")
+// Could not use the word "user" as a table name , it's strictly protected in PostgreSQL apparently
+@Table(name = "appUser")
 public class UserEntity {
 
     @Id
@@ -22,6 +23,15 @@ public class UserEntity {
     @Column (nullable = false)
     @Size (min=6, message = "Password must be at least 5 characters.")
     private String password;
+
+    public UserEntity(Long id, String username, String email, String password) {
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.password = password;
+    }
+
+    public UserEntity(){}
 
     public Long getId() {
         return id;
