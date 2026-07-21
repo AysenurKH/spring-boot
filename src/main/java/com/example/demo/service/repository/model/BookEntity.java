@@ -25,22 +25,27 @@ public class BookEntity {
     @Column(nullable = false)
     private int publicationYear;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "genre", nullable = false)
+    private Genre genre;
 
-    public BookEntity(String title, String author, int pageNumber, int publicationYear) {
+    public BookEntity(String title, String author, int pageNumber, int publicationYear, Genre genre) {
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
         this.publicationYear = publicationYear;
+        this.genre = genre;
     }
 
     public BookEntity(CreateBookDTORequestBody createBookDTORequestBody) {
         this.title = createBookDTORequestBody.getTitle();
         this.author = createBookDTORequestBody.getAuthor();
-        this.pageNumber= createBookDTORequestBody.getPageNumber();
+        this.pageNumber = createBookDTORequestBody.getPageNumber();
         this.publicationYear = createBookDTORequestBody.getPublicationYear();
+        this.genre = createBookDTORequestBody.getGenre();
     }
 
-    public BookEntity(){}
+    public BookEntity() {}
 
     public Long getId() {
         return id;
@@ -82,4 +87,12 @@ public class BookEntity {
         this.publicationYear = publicationYear;
     }
 
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
+    }
 }
+

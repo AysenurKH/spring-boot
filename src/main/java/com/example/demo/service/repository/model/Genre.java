@@ -1,0 +1,27 @@
+package com.example.demo.service.repository.model;
+
+public enum Genre {
+    FANTASY,
+    SCIENCE_FICTION,
+    DYSTOPIAN,
+    ADVENTURE,
+    MYSTERY,
+    HORROR,
+    THRILLER,
+    ROMANCE,
+    LITERARY_FICTION,
+    GRAPHIC_NOVEL,
+    SHORT_STORY,
+    CHILDRENS,
+    BIOGRAPHY,
+    ART_AND_PHOTOGRAPHY,
+    HISTORY,
+    TRAVEL,
+    TRUE_CRIME,
+    HOW_TO,
+    RELIGION_AND_SPIRITUALITY,
+    SOCIAL_SCIENCES,
+    PARENTING_AND_FAMILIES,
+    SCIENCE,
+    TECHNOLOGY
+}

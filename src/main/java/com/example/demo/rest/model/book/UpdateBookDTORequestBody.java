@@ -1,5 +1,7 @@
 package com.example.demo.rest.model.book;
 
+import com.example.demo.service.repository.model.Genre;
+
 public class UpdateBookDTORequestBody {
 
     private Long id;
@@ -7,6 +9,7 @@ public class UpdateBookDTORequestBody {
     private String author;
     private int pageNumber;
     private int publicationYear;
+    private Genre genre;
 
     public Long getId() {
         return id;
@@ -46,6 +49,14 @@ public class UpdateBookDTORequestBody {
 
     public void setPublicationYear(int publicationYear) {
         this.publicationYear = publicationYear;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
     }
 
 }

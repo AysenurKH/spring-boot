@@ -1,12 +1,17 @@
 package com.example.demo.rest.model.book;
 
+import com.example.demo.service.repository.model.Genre;
+import jakarta.validation.constraints.NotBlank;
+
 public class CreateBookDTORequestBody {
 
     private Long id;
     private String title;
     private String author;
     private int pageNumber;
+    @NotBlank(message = "Book publication year cannot be empty")
     private int publicationYear;
+    private Genre genre;
 
 
     public Long getId() {
@@ -47,5 +52,13 @@ public class CreateBookDTORequestBody {
 
     public void setPublicationYear(int publicationYear) {
         this.publicationYear = publicationYear;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
     }
 }
