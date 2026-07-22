@@ -2,6 +2,7 @@ package com.example.demo.rest.model.book;
 
 import com.example.demo.service.repository.model.Genre;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 
 public class CreateBookDTORequestBody {
 
@@ -9,7 +10,7 @@ public class CreateBookDTORequestBody {
     private String title;
     private String author;
     private int pageNumber;
-    @NotBlank(message = "Book publication year cannot be empty")
+    @NotEmpty(message = "Book publication year cannot be empty")
     private int publicationYear;
     private Genre genre;
 

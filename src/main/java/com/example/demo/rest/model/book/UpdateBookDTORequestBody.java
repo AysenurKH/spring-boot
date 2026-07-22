@@ -1,6 +1,8 @@
 package com.example.demo.rest.model.book;
 
 import com.example.demo.service.repository.model.Genre;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 public class UpdateBookDTORequestBody {
 
@@ -27,6 +29,7 @@ public class UpdateBookDTORequestBody {
         this.title = title;
     }
 
+    @NotNull
     public String getAuthor() {
         return author;
     }

@@ -7,6 +7,7 @@ import com.example.demo.rest.model.book.CreateBookDTORequestBody;
 import com.example.demo.rest.model.book.UpdateBookDTORequestBody;
 import com.example.demo.service.BookService;
 import com.example.demo.service.repository.model.BookEntity;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,7 +47,7 @@ public class BookController {
     //POST REQUEST --> @PostMapping.
     //@RequestBody is used to pass objects into the req body.
     @PostMapping
-    public ResponseEntity<BookDTO> addBook(@RequestBody CreateBookDTORequestBody book) {
+    public ResponseEntity<BookDTO> addBook(@RequestBody @Valid CreateBookDTORequestBody book) {
         BookEntity bookEntitySavedToDb = bookService.addBook(book);
         BookDTO bookDTO = new BookDTO(bookEntitySavedToDb);
         return  status(201).body(bookDTO);
@@ -65,7 +66,7 @@ public class BookController {
 
     //PATCH REQUEST --> @PatchMapping
     @PatchMapping("/{id}")
-    public ResponseEntity<BookDTO> updateBook(@RequestBody UpdateBookDTORequestBody newUpdateBookDTORequestBody, @PathVariable Long id) {
+    public ResponseEntity<BookDTO> updateBook(@RequestBody @Valid UpdateBookDTORequestBody newUpdateBookDTORequestBody, @PathVariable Long id) {
         BookEntity updatedBook = bookService.updateBook(newUpdateBookDTORequestBody, id);
         //convert to dto and return
         BookDTO bookDTO = new BookDTO(updatedBook);

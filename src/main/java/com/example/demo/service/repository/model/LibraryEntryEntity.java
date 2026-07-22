@@ -31,11 +31,10 @@ public class LibraryEntryEntity {
 
     @Column(nullable = false)
     private LocalDateTime dateAdded;
-
-    // nullable or no? since it will be in the future, after a book is added?
+    
     @Column
     private LocalDateTime startedAt;
-    // nullable or no? since it will be in the future, after a book is added?
+
     @Column
     private LocalDateTime finishedAt;
 
