@@ -6,6 +6,7 @@ import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.UserService;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +49,7 @@ public class UserController {
 
     // POST
     @PostMapping
-    public ResponseEntity<UserDTO> addUser(@RequestBody CreateUserDTORequestBody createUserDTORequestBody){
+    public ResponseEntity<UserDTO> addUser(@RequestBody @Valid CreateUserDTORequestBody createUserDTORequestBody){
         String hashedPassword = passwordEncoder.encode(createUserDTORequestBody.getPassword());
         createUserDTORequestBody.setPassword(hashedPassword);
         UserEntity userEntity = userService.addUser(createUserDTORequestBody);
@@ -67,7 +68,7 @@ public class UserController {
 
     // PUT
     @PutMapping("/{id}")
-    public ResponseEntity<UserDTO> replaceUser(@RequestBody CreateUserDTORequestBody createUserDTORequestBody, @PathVariable Long id){
+    public ResponseEntity<UserDTO> replaceUser(@RequestBody @Valid CreateUserDTORequestBody createUserDTORequestBody, @PathVariable Long id){
         UserEntity updatedUser = userService.replaceUser(createUserDTORequestBody, id);
         UserDTO userDTO = new UserDTO(updatedUser);
         return status(200).body(userDTO);

@@ -3,63 +3,29 @@ package com.example.demo.rest.model.book;
 import com.example.demo.service.repository.model.Genre;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
 public class CreateBookDTORequestBody {
 
     private Long id;
+    @NotBlank(message = "Book title cannot be empty")
     private String title;
+
+    @NotBlank(message = "Book author cannot be empty")
     private String author;
+
+    @NotEmpty(message = "Book page number cannot be empty")
     private int pageNumber;
+
     @NotEmpty(message = "Book publication year cannot be empty")
     private int publicationYear;
+
+    @NotNull(message = "Book genre cannot be empty")
     private Genre genre;
 
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public void setAuthor(String author) {
-        this.author = author;
-    }
-
-    public int getPageNumber() {
-        return pageNumber;
-    }
-
-    public void setPageNumber(int pageNumber) {
-        this.pageNumber = pageNumber;
-    }
-
-    public int getPublicationYear() {
-        return publicationYear;
-    }
-
-    public void setPublicationYear(int publicationYear) {
-        this.publicationYear = publicationYear;
-    }
-
-    public Genre getGenre() {
-        return genre;
-    }
-
-    public void setGenre(Genre genre) {
-        this.genre = genre;
-    }
 }

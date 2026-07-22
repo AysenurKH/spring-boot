@@ -1,9 +1,13 @@
 package com.example.demo.service.repository.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "LibraryEntry")
 public class LibraryEntryEntity {
@@ -31,7 +35,7 @@ public class LibraryEntryEntity {
 
     @Column(nullable = false)
     private LocalDateTime dateAdded;
-    
+
     @Column
     private LocalDateTime startedAt;
 
@@ -51,75 +55,4 @@ public class LibraryEntryEntity {
 
     // GETTERS and SETTERS
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public UserEntity getUser() {
-        return user;
-    }
-
-    public void setUser(UserEntity user) {
-        this.user = user;
-    }
-
-    public BookEntity getBook() {
-        return book;
-    }
-
-    public void setBook(BookEntity book) {
-        this.book = book;
-    }
-
-    public ReadingStatus getReadingStatus() {
-        return readingStatus;
-    }
-
-    public void setReadingStatus(ReadingStatus readingStatus) {
-        this.readingStatus = readingStatus;
-    }
-
-    public int getRating() {
-        return rating;
-    }
-
-    public void setRating(int rating) {
-        this.rating = rating;
-    }
-
-    public String getReview() {
-        return review;
-    }
-
-    public void setReview(String review) {
-        this.review = review;
-    }
-
-    public LocalDateTime getDateAdded() {
-        return dateAdded;
-    }
-
-    public void setDateAdded(LocalDateTime dateAdded) {
-        this.dateAdded = dateAdded;
-    }
-
-    public LocalDateTime getStartedAt() {
-        return startedAt;
-    }
-
-    public void setStartedAt(LocalDateTime startedAt) {
-        this.startedAt = startedAt;
-    }
-
-    public LocalDateTime getFinishedAt() {
-        return finishedAt;
-    }
-
-    public void setFinishedAt(LocalDateTime finishedAt) {
-        this.finishedAt = finishedAt;
-    }
 }

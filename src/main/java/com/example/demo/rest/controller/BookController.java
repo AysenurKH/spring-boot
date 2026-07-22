@@ -57,7 +57,7 @@ public class BookController {
 
     //PUT --> @PutRequest.
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> replaceBook(@RequestBody CreateBookDTORequestBody newBookCreateBookDTORequestBody, @PathVariable Long id){
+    public ResponseEntity<BookDTO> replaceBook(@RequestBody @Valid CreateBookDTORequestBody newBookCreateBookDTORequestBody, @PathVariable Long id){
         BookEntity replacedBook = bookService.replaceBook(newBookCreateBookDTORequestBody, id);
         //convert and return
         BookDTO bookDTO = new BookDTO(replacedBook);
