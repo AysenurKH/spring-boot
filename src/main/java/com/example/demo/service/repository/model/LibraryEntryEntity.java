@@ -1,8 +1,10 @@
 package com.example.demo.service.repository.model;
 
+import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -33,7 +35,8 @@ public class LibraryEntryEntity {
     @Column(nullable = true)
     private String review;
 
-    @Column(nullable = false)
+    @CreationTimestamp
+    @Column(nullable = false, updatable = false)
     private LocalDateTime dateAdded;
 
     @Column
@@ -46,13 +49,9 @@ public class LibraryEntryEntity {
         this.book = book;
         this.user = user;
         this.readingStatus = readingStatus;
-        this.dateAdded = LocalDateTime.now();
     }
 
     public LibraryEntryEntity(){}
 
-
-
-    // GETTERS and SETTERS
 
 }

@@ -30,7 +30,7 @@ public class BookEntity {
     private int publicationYear;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "genre", nullable = false)
+    @Column(name = "genre", nullable = true)
     private Genre genre;
 
     public BookEntity(String title, String author, int pageNumber, int publicationYear, Genre genre) {

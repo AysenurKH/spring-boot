@@ -15,7 +15,4 @@ public record BookDTO(
         this(bookEntity.getId(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber(), bookEntity.getPublicationYear(), bookEntity.getGenre());
     }
 
-    public BookDTO(CreateBookDTORequestBody createBookDTORequestBody) {
-        this(createBookDTORequestBody.getId(), createBookDTORequestBody.getAuthor(), createBookDTORequestBody.getTitle(), createBookDTORequestBody.getPageNumber(), createBookDTORequestBody.getPublicationYear(), createBookDTORequestBody.getGenre());
-    }
 }
