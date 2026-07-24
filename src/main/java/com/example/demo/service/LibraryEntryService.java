@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
 import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
@@ -12,6 +13,7 @@ import com.example.demo.service.repository.model.LibraryEntryEntity;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -60,6 +62,29 @@ public class LibraryEntryService {
 
     public List<LibraryEntryEntity> getAllLibraryEntries() {
         return libraryRepository.findAll();
+    }
+
+    public List<LibraryEntryEntity> getAllLibraryEntriesByUser(Long userId){
+        if(!userRepository.existsById(userId)){
+            throw new UserNotFoundException(userId);
+        }
+
+        List<LibraryEntryEntity> entityList = libraryRepository.findLibraryEntryEntitiesByUser_Id(userId);
+
+        if(entityList.isEmpty()){
+            throw new LibraryEntryForUserNotFoundException(userId);
+        }
+
+        /*
+        List<LibraryEntryEntity> libraryEntryEntityList = new ArrayList<>();
+        for(LibraryEntryEntity entity : libraryEntryEntities){
+            libraryEntryEntityList.add(entity);
+        }
+        return libraryEntryEntityList;
+
+        --- all of this can be replaced by:
+        */
+        return entityList;
     }
 
 }
