@@ -1,6 +1,7 @@
 package com.example.demo.rest.exceptions;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.book.DuplicateBookException;
+import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
@@ -90,6 +91,21 @@ public class GlobalExceptionHandler {
                 Instant.now(),
                 HttpStatus.CONFLICT.value(),
                 HttpStatus.CONTINUE.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
+    // --------------------
+    //    LIBRARY ENTRY
+    // --------------------
+
+    @ExceptionHandler(UserAlreadyHasBookInLibraryException.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyHasBookInLibrary(UserAlreadyHasBookInLibraryException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
                 exception.getMessage()
         );
         return ResponseEntity.status(409).body(errorResponse);
