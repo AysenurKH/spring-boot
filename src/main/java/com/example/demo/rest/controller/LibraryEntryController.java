@@ -40,15 +40,15 @@ public class LibraryEntryController {
         return status(200).body(dtoList);
     }
 
-    @GetMapping("/user/{id}")
-    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@PathVariable Long id){
-        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(id);
-        List<LibraryEntryDTO> dtoList = new ArrayList<>();
-        for(LibraryEntryEntity entity : listOfBooks){
-            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
-            dtoList.add(libraryEntryDTO);
-        }
-        return ResponseEntity.status(200).body(dtoList);
-    }
+//    @GetMapping
+//    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
+//        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
+//        List<LibraryEntryDTO> dtoList = new ArrayList<>();
+//        for(LibraryEntryEntity entity : listOfBooks){
+//            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
+//            dtoList.add(libraryEntryDTO);
+//        }
+//        return ResponseEntity.status(200).body(dtoList);
+//    }
 
 }
