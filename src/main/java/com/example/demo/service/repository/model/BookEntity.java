@@ -1,6 +1,6 @@
 package com.example.demo.service.repository.model;
 
- import com.example.demo.rest.model.book.CreateBookDTORequestBody;
+ import com.example.demo.rest.model.book.CreateBookRequestBody;
  import jakarta.persistence.*;
  import lombok.Getter;
  import lombok.Setter;
@@ -41,12 +41,12 @@ public class BookEntity {
         this.genre = genre;
     }
 
-    public BookEntity(CreateBookDTORequestBody createBookDTORequestBody) {
-        this.title = createBookDTORequestBody.getTitle();
-        this.author = createBookDTORequestBody.getAuthor();
-        this.pageNumber = createBookDTORequestBody.getPageNumber();
-        this.publicationYear = createBookDTORequestBody.getPublicationYear();
-        this.genre = createBookDTORequestBody.getGenre();
+    public BookEntity(CreateBookRequestBody createBookRequestBody) {
+        this.title = createBookRequestBody.getTitle();
+        this.author = createBookRequestBody.getAuthor();
+        this.pageNumber = createBookRequestBody.getPageNumber();
+        this.publicationYear = createBookRequestBody.getPublicationYear();
+        this.genre = createBookRequestBody.getGenre();
     }
 
     public BookEntity() {}

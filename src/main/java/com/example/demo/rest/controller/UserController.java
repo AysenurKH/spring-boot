@@ -1,10 +1,9 @@
 package com.example.demo.rest.controller;
 
-import com.example.demo.rest.model.user.CreateUserDTORequestBody;
-import com.example.demo.rest.model.user.UpdateUserDTORequestBody;
+import com.example.demo.rest.model.user.CreateUserRequestBody;
+import com.example.demo.rest.model.user.UpdateUserRequestBody;
 import com.example.demo.rest.model.user.UserDTO;
 import com.example.demo.service.UserService;
-import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -49,27 +48,27 @@ public class UserController {
 
     // POST
     @PostMapping
-    public ResponseEntity<UserDTO> addUser(@RequestBody @Valid CreateUserDTORequestBody createUserDTORequestBody){
-        String hashedPassword = passwordEncoder.encode(createUserDTORequestBody.getPassword());
-        createUserDTORequestBody.setPassword(hashedPassword);
-        UserEntity userEntity = userService.addUser(createUserDTORequestBody);
+    public ResponseEntity<UserDTO> addUser(@RequestBody @Valid CreateUserRequestBody createUserRequestBody){
+        String hashedPassword = passwordEncoder.encode(createUserRequestBody.getPassword());
+        createUserRequestBody.setPassword(hashedPassword);
+        UserEntity userEntity = userService.addUser(createUserRequestBody);
         UserDTO userDTO = new UserDTO(userEntity);
         return status(201).body(userDTO);
     }
     // PATCH
     @PatchMapping("/{id}")
-    public ResponseEntity<UserDTO> updateUser(@RequestBody UpdateUserDTORequestBody updateUserDTORequestBody, @PathVariable Long id){
-        String hashedPassword = passwordEncoder.encode(updateUserDTORequestBody.getPassword());
-        updateUserDTORequestBody.setPassword(hashedPassword);
-        UserEntity updatedUser = userService.updateUser(updateUserDTORequestBody, id);
+    public ResponseEntity<UserDTO> updateUser(@RequestBody UpdateUserRequestBody updateUserRequestBody, @PathVariable Long id){
+        String hashedPassword = passwordEncoder.encode(updateUserRequestBody.getPassword());
+        updateUserRequestBody.setPassword(hashedPassword);
+        UserEntity updatedUser = userService.updateUser(updateUserRequestBody, id);
         UserDTO userDTO = new UserDTO(updatedUser);
         return status(200).body(userDTO);
     }
 
     // PUT
     @PutMapping("/{id}")
-    public ResponseEntity<UserDTO> replaceUser(@RequestBody @Valid CreateUserDTORequestBody createUserDTORequestBody, @PathVariable Long id){
-        UserEntity updatedUser = userService.replaceUser(createUserDTORequestBody, id);
+    public ResponseEntity<UserDTO> replaceUser(@RequestBody @Valid CreateUserRequestBody createUserRequestBody, @PathVariable Long id){
+        UserEntity updatedUser = userService.replaceUser(createUserRequestBody, id);
         UserDTO userDTO = new UserDTO(updatedUser);
         return status(200).body(userDTO);
     }

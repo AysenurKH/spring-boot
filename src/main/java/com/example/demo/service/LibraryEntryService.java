@@ -1,10 +1,13 @@
 package com.example.demo.service;
 
+import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
 import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
+import com.example.demo.rest.model.libraryEntry.UpdateLibraryEntryRequestBody;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.LibraryEntryRepository;
 import com.example.demo.service.repository.UserRepository;
@@ -86,5 +89,60 @@ public class LibraryEntryService {
         */
         return entityList;
     }
+
+    public LibraryEntryEntity updateReadingStatus(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId){
+        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+        // does it make sense to throw library entry not found exception?
+        LibraryEntryEntity existingEntity = optionalEntity.orElseThrow();
+
+        // I don't check for startedAt and finishedAt bc they are nullaböl
+        if (requestBody.getUserId() == null &&
+                requestBody.getBookId() == null &&
+                requestBody.getReadingStatus() == null &&
+                requestBody.getRating() == 0
+        ) {
+            throw new AllFieldsOfRequestBodyEmptyException();
+        }
+
+        existingEntity.setReadingStatus(requestBody.getReadingStatus());
+        libraryRepository.save(existingEntity);
+        return existingEntity;
+    }
+
+    public LibraryEntryEntity addOrUpdateReview(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
+        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+
+        if(entity.getReview() == null || entity.getReview().isEmpty()){
+            entity.setReview(requestBody.getReview());
+        } else {
+            //can add a msg that says, "are you sure you wanna change your existing review?"
+        }
+        libraryRepository.save(entity);
+        return entity;
+    }
+
+    /*
+        For updating rating, the rating can be unset (0 stars) or set (1, 2, 3, 4, 5 stars).
+        1: I hated it
+        2: I disliked it
+        3: It was okay, meh
+        4: It was good
+        5: It was exceptional
+                    0: Not rated yet
+
+        The default value of the rating is 0 (when it is left as null when adding a book to the library).
+        If a book has a rating of 0, it is UNRATED.
+
+        I want the user to be able to rate the book from 1-5, change their previous rating, and also clear their rating.
+        The rating will be a 5 star clickable stars. Maybe a separate button with the text "clear" to remove rating.
+        Do I need to do clearing the rating, and setting/updating the rating differently?
+     */
+    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
+
+    }
+
+
+
 
 }

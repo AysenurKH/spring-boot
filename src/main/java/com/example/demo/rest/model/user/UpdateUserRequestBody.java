@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Setter
 @Getter
-public class UpdateUserDTORequestBody {
+public class UpdateUserRequestBody {
 
     private Long id;
     private String username;

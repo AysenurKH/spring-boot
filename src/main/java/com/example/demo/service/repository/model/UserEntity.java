@@ -1,12 +1,10 @@
 package com.example.demo.service.repository.model;
 
-import com.example.demo.rest.model.user.CreateUserDTORequestBody;
+import com.example.demo.rest.model.user.CreateUserRequestBody;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.BatchSize;
 
 @Setter
 @Getter
@@ -37,11 +35,11 @@ public class UserEntity {
         this.password = password;
     }
 
-    public UserEntity(CreateUserDTORequestBody createUserDTORequestBody) {
-        this.id = createUserDTORequestBody.getId();
-        this.username = createUserDTORequestBody.getUsername();
-        this.email = createUserDTORequestBody.getEmail();
-        this.password = createUserDTORequestBody.getPassword();
+    public UserEntity(CreateUserRequestBody createUserRequestBody) {
+        this.id = createUserRequestBody.getId();
+        this.username = createUserRequestBody.getUsername();
+        this.email = createUserRequestBody.getEmail();
+        this.password = createUserRequestBody.getPassword();
     }
 
     public UserEntity(){}

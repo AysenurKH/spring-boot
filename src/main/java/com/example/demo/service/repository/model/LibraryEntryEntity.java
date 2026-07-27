@@ -2,6 +2,8 @@ package com.example.demo.service.repository.model;
 
 import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -30,6 +32,8 @@ public class LibraryEntryEntity {
     private ReadingStatus readingStatus;
 
     @Column(nullable = true)
+    @Min(value=0)
+    @Max(value=5)
     private int rating;
 
     @Column(nullable = true)

@@ -2,6 +2,7 @@ package com.example.demo.rest.exceptions;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.book.DuplicateBookException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
@@ -115,6 +116,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(LibraryEntryForUserNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleLibraryEntryForUserNotFound(LibraryEntryForUserNotFoundException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
+
+    @ExceptionHandler(LibraryEntryNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleLibraryEntryNotFound(LibraryEntryNotFoundException exception){
         ErrorResponse errorResponse = new ErrorResponse(
                 Instant.now(),
                 HttpStatus.NOT_FOUND.value(),

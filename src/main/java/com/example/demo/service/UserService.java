@@ -4,15 +4,13 @@ import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
-import com.example.demo.rest.model.user.CreateUserDTORequestBody;
-import com.example.demo.rest.model.user.UpdateUserDTORequestBody;
-import com.example.demo.rest.model.user.UserDTO;
+import com.example.demo.rest.model.user.CreateUserRequestBody;
+import com.example.demo.rest.model.user.UpdateUserRequestBody;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,7 +38,7 @@ public class UserService  {
 
     }
 
-    public UserEntity addUser(CreateUserDTORequestBody user){
+    public UserEntity addUser(CreateUserRequestBody user){
 
         //check for duplicate by email and username
         if(userRepository.existsByUsername(user.getUsername())){
@@ -55,15 +53,15 @@ public class UserService  {
         return userRepository.save(userEntity);
     }
 
-    public UserEntity replaceUser(CreateUserDTORequestBody newUserCreateUserDTORequestBody, Long oldUserId){
+    public UserEntity replaceUser(CreateUserRequestBody newUserCreateUserRequestBody, Long oldUserId){
         Optional<UserEntity> optionalUserEntity = userRepository.findById(oldUserId);
         UserEntity userEntity = optionalUserEntity.orElseThrow(() -> new UserNotFoundException(oldUserId));
 
-        String hashedPassword = passwordEncoder.encode(newUserCreateUserDTORequestBody.getPassword());
-        newUserCreateUserDTORequestBody.setPassword(hashedPassword);
+        String hashedPassword = passwordEncoder.encode(newUserCreateUserRequestBody.getPassword());
+        newUserCreateUserRequestBody.setPassword(hashedPassword);
 
-        userEntity.setUsername(newUserCreateUserDTORequestBody.getUsername());
-        userEntity.setEmail(newUserCreateUserDTORequestBody.getEmail());
+        userEntity.setUsername(newUserCreateUserRequestBody.getUsername());
+        userEntity.setEmail(newUserCreateUserRequestBody.getEmail());
         userEntity.setPassword(hashedPassword);
 
         // userEntity is updated:
@@ -71,7 +69,7 @@ public class UserService  {
         return  userEntity;
     }
 
-    public UserEntity updateUser(UpdateUserDTORequestBody newUserFields, Long id) {
+    public UserEntity updateUser(UpdateUserRequestBody newUserFields, Long id) {
         Optional<UserEntity> optionalUser = userRepository.findById(id);
         UserEntity userEntity = optionalUser.orElseThrow(() -> new UserNotFoundException(id));
 

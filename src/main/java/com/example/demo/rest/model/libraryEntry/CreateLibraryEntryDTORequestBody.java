@@ -25,6 +25,8 @@ public class CreateLibraryEntryDTORequestBody {
     @NotNull(message = "Reading status cannot be empty")
     private ReadingStatus readingStatus;
 
+    private String review;
+
     private int rating;
     /*
     Not accepting LocalDateTime in the request body. Instead, using the hibernate's @CreationTimestamp in the entity.
