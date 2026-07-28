@@ -13,7 +13,8 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @Entity
-@Table(name = "LibraryEntry")
+@Table(name = "LibraryEntry",
+uniqueConstraints = {@UniqueConstraint(columnNames = {"book_id", "user_id"})})
 public class LibraryEntryEntity {
 
     @Id

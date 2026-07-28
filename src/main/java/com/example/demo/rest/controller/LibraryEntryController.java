@@ -41,16 +41,16 @@ public class LibraryEntryController {
         return status(200).body(dtoList);
     }
 
-//    @GetMapping
-//    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
-//        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
-//        List<LibraryEntryDTO> dtoList = new ArrayList<>();
-//        for(LibraryEntryEntity entity : listOfBooks){
-//            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
-//            dtoList.add(libraryEntryDTO);
-//        }
-//        return ResponseEntity.status(200).body(dtoList);
-//    }
+    @GetMapping
+    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
+        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
+        List<LibraryEntryDTO> dtoList = new ArrayList<>();
+        for(LibraryEntryEntity entity : listOfBooks){
+            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
+            dtoList.add(libraryEntryDTO);
+        }
+        return ResponseEntity.status(200).body(dtoList);
+    }
 
     //update reading status
     /*
@@ -59,7 +59,7 @@ public class LibraryEntryController {
      * Now it should be possible to update the reading status, which will be a PATCH request.
      */
 
-    @PatchMapping
+    @PatchMapping("/{libraryEntryId}")
     //the path id here is the id of the libraryentry? is that ok
     public ResponseEntity<LibraryEntryDTO> updateReadingStatus(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId){
         LibraryEntryEntity updatedEntity = libraryEntryService.updateReadingStatus(requestBody, libraryEntryId);
@@ -73,10 +73,10 @@ public class LibraryEntryController {
         return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
     }
 
-    //update/add rating
-    @PatchMapping
-    public ResponseEntity<LibraryEntryDTO> addOrUpdateRating(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId) {
-        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateRating(requestBody, libraryEntryId);
-    }
+//    //update/add rating
+//    @PatchMapping
+//    public ResponseEntity<LibraryEntryDTO> addOrUpdateRating(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId) {
+//        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateRating(requestBody, libraryEntryId);
+//    }
 
 }

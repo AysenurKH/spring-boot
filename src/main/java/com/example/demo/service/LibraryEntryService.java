@@ -48,6 +48,12 @@ public class LibraryEntryService {
                 When traversing nested entity properties in derived method names, "_" makes the traversal point explicit.
                 Book_Id : libraryEntity.book.id
              */
+        /*
+        This is a bad way to check it: imagine if POST is sent twice. Two requests a re handled in the order where one has fetched the current DB, another thread comes and creates
+        and identical record.
+        The database can still accept duplicate data. This is not good enough way to check it. Evil people or evil teammates can screw it up. Also me.
+        In order to prevent having to implement same duplication avoiding logic in different places, the uniqueness validation must be done at the database level.
+         */
         Optional<LibraryEntryEntity> optinalEntity = libraryRepository.findByBook_IdAndUser_Id(bookId, userId);
         if(optinalEntity.isPresent()){
             throw new UserAlreadyHasBookInLibraryException(userId, bookId);
@@ -138,9 +144,9 @@ public class LibraryEntryService {
         The rating will be a 5 star clickable stars. Maybe a separate button with the text "clear" to remove rating.
         Do I need to do clearing the rating, and setting/updating the rating differently?
      */
-    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
-
-    }
+//    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
+//
+//    }
 
 
 
