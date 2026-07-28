@@ -1,10 +1,9 @@
 package com.example.demo.rest.controller;
 
-import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
-import com.example.demo.rest.model.libraryEntry.LibraryEntryDTO;
-import com.example.demo.rest.model.libraryEntry.UpdateLibraryEntryRequestBody;
+import com.example.demo.rest.model.libraryEntry.*;
 import com.example.demo.service.LibraryEntryService;
 import com.example.demo.service.repository.model.LibraryEntryEntity;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -55,42 +54,41 @@ public class LibraryEntryController {
         }
     }
 
-//    @GetMapping
-//    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
-//        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
-//        List<LibraryEntryDTO> dtoList = new ArrayList<>();
-//        for(LibraryEntryEntity entity : listOfBooks){
-//            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
-//            dtoList.add(libraryEntryDTO);
-//        }
-//        return ResponseEntity.status(200).body(dtoList);
-//    }
 
     //update reading status
-    /*
-     * Reading status is non-nullable. It is set by the user when adding a book to the library.
-     * No need for default values to give user flexibility.
-     * Now it should be possible to update the reading status, which will be a PATCH request.
-     */
-
-    @PatchMapping("/{libraryEntryId}")
-    //the path id here is the id of the libraryentry? is that ok
-    public ResponseEntity<LibraryEntryDTO> updateReadingStatus(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId){
+    @PatchMapping("/{libraryEntryId}/readingStatus")
+    public ResponseEntity<LibraryEntryDTO> updateReadingStatus(@RequestBody @Valid UpdateLibraryEntryReadingStatusRequestBody requestBody, @PathVariable Long libraryEntryId){
         LibraryEntryEntity updatedEntity = libraryEntryService.updateReadingStatus(requestBody, libraryEntryId);
         return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
     }
 
-//    //update/add review
-//    @PatchMapping
-//    public ResponseEntity<LibraryEntryDTO> addOrUpdateReview(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId){
-//        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateReview(requestBody, libraryEntryId);
-//        return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
-//    }
+    //update/add review
+    @PatchMapping("/{libraryEntryId}/review")
+    public ResponseEntity<LibraryEntryDTO> addOrUpdateReview(@RequestBody @Valid UpdateLibraryEntryReviewRequestBody requestBody, @PathVariable Long libraryEntryId){
+        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateReview(requestBody, libraryEntryId);
+        return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
+    }
 
-//    //update/add rating
-//    @PatchMapping
-//    public ResponseEntity<LibraryEntryDTO> addOrUpdateRating(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId) {
-//        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateRating(requestBody, libraryEntryId);
-//    }
+    //delete review
+    @PatchMapping("/{libraryEntryId}/deleteReview")
+    public ResponseEntity<LibraryEntryDTO> deleteReview(@PathVariable Long libraryEntryId) {
+        LibraryEntryEntity updatedEntity = libraryEntryService.deleteReview(libraryEntryId);
+        return status(200).body(new LibraryEntryDTO(updatedEntity));
+    }
+
+    //update/add rating
+    @PatchMapping("/{libraryEntryId}/rating")
+    public ResponseEntity<LibraryEntryDTO> addOrUpdateRating(@RequestBody UpdateLibraryEntryRatingRequestBody requestBody, @PathVariable Long libraryEntryId) {
+        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateRating(requestBody, libraryEntryId);
+        return status(200).body(new LibraryEntryDTO(updatedEntity));
+    }
+
+
+    //delete rating
+    @PatchMapping("/{libraryEntryId}/deleteRating")
+    public ResponseEntity<LibraryEntryDTO> deleteRating(@PathVariable Long libraryEntryId) {
+        LibraryEntryEntity updatedEntity = libraryEntryService.deleteRating(libraryEntryId);
+        return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
+    }
 
 }

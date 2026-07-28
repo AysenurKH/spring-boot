@@ -6,8 +6,7 @@ import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoun
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
-import com.example.demo.rest.model.libraryEntry.CreateLibraryEntryDTORequestBody;
-import com.example.demo.rest.model.libraryEntry.UpdateLibraryEntryRequestBody;
+import com.example.demo.rest.model.libraryEntry.*;
 import com.example.demo.service.repository.BookRepository;
 import com.example.demo.service.repository.LibraryEntryRepository;
 import com.example.demo.service.repository.UserRepository;
@@ -15,6 +14,7 @@ import com.example.demo.service.repository.model.BookEntity;
 import com.example.demo.service.repository.model.LibraryEntryEntity;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +36,7 @@ public class LibraryEntryService {
         this.bookService = bookService;
         this.userService = userService;
     }
+
 
     public LibraryEntryEntity createLibraryEntry(CreateLibraryEntryDTORequestBody libraryEntry) {
         //check if a library entry with the same book and user exists first, if so throw "user already has this book in library" exception.
@@ -59,7 +60,6 @@ public class LibraryEntryService {
             throw new UserAlreadyHasBookInLibraryException(userId, bookId);
         }
 
-
         //GET BOOK AND USER:
         BookEntity bookEntity = bookService.getBookById(libraryEntry.getBookId());
         UserEntity userEntity = userService.getUserById(libraryEntry.getUserId());
@@ -69,9 +69,11 @@ public class LibraryEntryService {
         return libraryRepository.save(libraryEntryEntity);
     }
 
+
     public List<LibraryEntryEntity> getAllLibraryEntries() {
         return libraryRepository.findAll();
     }
+
 
     public List<LibraryEntryEntity> getAllLibraryEntriesByUser(Long userId){
         if(!userRepository.existsById(userId)){
@@ -83,7 +85,6 @@ public class LibraryEntryService {
         if(entityList.isEmpty()){
             throw new LibraryEntryForUserNotFoundException(userId);
         }
-
         /*
         List<LibraryEntryEntity> libraryEntryEntityList = new ArrayList<>();
         for(LibraryEntryEntity entity : libraryEntryEntities){
@@ -96,10 +97,17 @@ public class LibraryEntryService {
         return entityList;
     }
 
-    public LibraryEntryEntity updateReadingStatus(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId){
+
+    public LibraryEntryEntity updateReadingStatus(UpdateLibraryEntryReadingStatusRequestBody requestBody, Long libraryEntryId){
         Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
         // does it make sense to throw library entry not found exception?
-        LibraryEntryEntity existingEntity = optionalEntity.orElseThrow();
+        LibraryEntryEntity existingEntity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+
+        /*
+        --------> I feel like it is unnecessary to check for empty req body fields. First of all, why are we even checking for rating?
+                    Secondly, the bookId and userId can be obtained from the libraryEntryId, they don't need to be sent through the req. body
+                    Lastly, checking if readingStatus is null is unnecessary because we already have validations set into the req. body class and
+                    the @Valid annotation in the controller method. So we delete this.
 
         // I don't check for startedAt and finishedAt bc they are nullaböl
         if (requestBody.getUserId() == null &&
@@ -109,24 +117,43 @@ public class LibraryEntryService {
         ) {
             throw new AllFieldsOfRequestBodyEmptyException();
         }
+        */
 
         existingEntity.setReadingStatus(requestBody.getReadingStatus());
-        libraryRepository.save(existingEntity);
-        return existingEntity;
+        return libraryRepository.save(existingEntity);
     }
 
-    public LibraryEntryEntity addOrUpdateReview(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
+
+    public LibraryEntryEntity addOrUpdateReview(UpdateLibraryEntryReviewRequestBody requestBody, Long libraryEntryId) {
         Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
         LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
 
-        if(entity.getReview() == null || entity.getReview().isEmpty()){
-            entity.setReview(requestBody.getReview());
-        } else {
-            //can add a msg that says, "are you sure you wanna change your existing review?"
+        /*
+        --- I tried deleting the reviews like this but this did not work. I get 400 bad req. back if I set the req. body:
+                "review": ""
+                or empty.
+            Why does this not work?
+
+        if(requestBody.getReview().isEmpty()){
+            entity.setReview(null);
+            return libraryRepository.save(entity);
         }
-        libraryRepository.save(entity);
-        return entity;
+        */
+
+
+        entity.setReview(requestBody.getReview());
+        return libraryRepository.save(entity);
     }
+
+
+    public LibraryEntryEntity deleteReview(Long libraryEntryId){
+        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+
+        entity.setReview(null);
+        return libraryRepository.save(entity);
+    }
+
 
     /*
         For updating rating, the rating can be unset (0 stars) or set (1, 2, 3, 4, 5 stars).
@@ -144,9 +171,22 @@ public class LibraryEntryService {
         The rating will be a 5 star clickable stars. Maybe a separate button with the text "clear" to remove rating.
         Do I need to do clearing the rating, and setting/updating the rating differently?
      */
-//    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRequestBody requestBody, Long libraryEntryId) {
-//
-//    }
+    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRatingRequestBody requestBody, Long libraryEntryId) {
+        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+
+        entity.setRating(requestBody.getRating());
+        return libraryRepository.save(entity);
+    }
+
+
+    public LibraryEntryEntity deleteRating(Long libraryEntryId){
+        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+
+        entity.setRating(0);
+        return libraryRepository.save(entity);
+    }
 
 
 
