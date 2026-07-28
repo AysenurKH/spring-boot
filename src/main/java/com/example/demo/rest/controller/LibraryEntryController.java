@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.springframework.http.ResponseEntity.status;
 
@@ -31,26 +32,39 @@ public class LibraryEntryController {
     }
 
     @GetMapping
-    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntries(){
-        List<LibraryEntryEntity> listOfLibraryEntries = libraryEntryService.getAllLibraryEntries();
-        List<LibraryEntryDTO> dtoList = new ArrayList<>();
-        for(LibraryEntryEntity libraryEntry : listOfLibraryEntries){
-            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(libraryEntry);
-            dtoList.add(libraryEntryDTO);
+    public ResponseEntity<List<LibraryEntryDTO>> getLibraryEntries(@RequestParam("userID") Optional<String> queryParam){
+        if(queryParam.isPresent()){
+            System.out.println("QUERY PARAM EXISTS");
+            // Long.valueOf() takes a string, converts to a Long object and returns it.
+            List<LibraryEntryEntity> listOfLibraryEntriesByUser = libraryEntryService.getAllLibraryEntriesByUser(Long.valueOf(queryParam.get()));
+            List<LibraryEntryDTO> dtoList = new ArrayList<>();
+            for(LibraryEntryEntity libraryEntry : listOfLibraryEntriesByUser){
+                LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(libraryEntry);
+                dtoList.add(libraryEntryDTO);
+            }
+            return status(200).body(dtoList);
+
+        } else {
+            List<LibraryEntryEntity> listOfLibraryEntries = libraryEntryService.getAllLibraryEntries();
+            List<LibraryEntryDTO> dtoList = new ArrayList<>();
+            for(LibraryEntryEntity libraryEntry : listOfLibraryEntries){
+                LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(libraryEntry);
+                dtoList.add(libraryEntryDTO);
+            }
+            return status(200).body(dtoList);
         }
-        return status(200).body(dtoList);
     }
 
-    @GetMapping
-    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
-        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
-        List<LibraryEntryDTO> dtoList = new ArrayList<>();
-        for(LibraryEntryEntity entity : listOfBooks){
-            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
-            dtoList.add(libraryEntryDTO);
-        }
-        return ResponseEntity.status(200).body(dtoList);
-    }
+//    @GetMapping
+//    public ResponseEntity<List<LibraryEntryDTO>> getAllLibraryEntriesByUser(@RequestParam Long userId){
+//        List<LibraryEntryEntity> listOfBooks = libraryEntryService.getAllLibraryEntriesByUser(userId);
+//        List<LibraryEntryDTO> dtoList = new ArrayList<>();
+//        for(LibraryEntryEntity entity : listOfBooks){
+//            LibraryEntryDTO libraryEntryDTO = new LibraryEntryDTO(entity);
+//            dtoList.add(libraryEntryDTO);
+//        }
+//        return ResponseEntity.status(200).body(dtoList);
+//    }
 
     //update reading status
     /*
@@ -66,12 +80,12 @@ public class LibraryEntryController {
         return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
     }
 
-    //update/add review
-    @PatchMapping
-    public ResponseEntity<LibraryEntryDTO> addOrUpdateReview(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId){
-        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateReview(requestBody, libraryEntryId);
-        return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
-    }
+//    //update/add review
+//    @PatchMapping
+//    public ResponseEntity<LibraryEntryDTO> addOrUpdateReview(@RequestBody UpdateLibraryEntryRequestBody requestBody, @PathVariable Long libraryEntryId){
+//        LibraryEntryEntity updatedEntity = libraryEntryService.addOrUpdateReview(requestBody, libraryEntryId);
+//        return ResponseEntity.status(200).body(new LibraryEntryDTO(updatedEntity));
+//    }
 
 //    //update/add rating
 //    @PatchMapping
