@@ -1,5 +1,5 @@
 ## 𓍢ִ໋🌷͙֒♫₊˚.🎧 ✩｡📖 🍃 Spring Boot Library and Reading Tracking App
-#### Core concepts:
+### Core concepts:
 
   Users can:
   
