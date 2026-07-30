@@ -12,6 +12,10 @@ import lombok.Setter;
 public class CreateBookRequestBody {
 
     private Long id;
+
+    @NotNull(message = "Book ISBN cannot be empty")
+    private Long isbn;
+
     @NotBlank(message = "Book title cannot be empty")
     private String title;
 

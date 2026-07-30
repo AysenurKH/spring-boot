@@ -9,6 +9,7 @@ import lombok.Setter;
 public class UpdateBookRequestBody {
 
     private Long id;
+    private Long isbn;
     private String title;
     private String author;
     private int pageNumber;

@@ -14,8 +14,7 @@ public class UpdateLibraryEntryRequestBody {
     private Long userId;
     private Long bookId;
     private ReadingStatus readingStatus;
-    private String review;
-    private int rating;
+
     /*
     Not updatable
     private LocalDateTime dateAdded;

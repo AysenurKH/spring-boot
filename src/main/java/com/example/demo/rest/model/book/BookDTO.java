@@ -5,6 +5,7 @@ import com.example.demo.service.repository.model.Genre;
 
 public record BookDTO(
         Long id,
+        Long isbn,
         String author,
         String title,
         int pageNumber,
@@ -12,7 +13,7 @@ public record BookDTO(
         Genre genre) {
 
     public BookDTO(BookEntity bookEntity) {
-        this(bookEntity.getId(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber(), bookEntity.getPublicationYear(), bookEntity.getGenre());
+        this(bookEntity.getId(), bookEntity.getIsbn(), bookEntity.getAuthor(),bookEntity.getTitle(),bookEntity.getPageNumber(), bookEntity.getPublicationYear(), bookEntity.getGenre());
     }
 
 }

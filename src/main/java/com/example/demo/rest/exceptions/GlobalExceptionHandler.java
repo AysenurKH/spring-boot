@@ -4,9 +4,14 @@ import com.example.demo.rest.exceptions.book.DuplicateBookException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
+import com.example.demo.rest.exceptions.review.DuplicateReviewException;
+import com.example.demo.rest.exceptions.review.NoReviewsFoundException;
+import com.example.demo.rest.exceptions.review.ReviewNotFoundException;
+import com.example.demo.rest.exceptions.review.UserHasNoReviewsException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByEmailException;
 import com.example.demo.rest.exceptions.user.DuplicateUserByUsernameException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
+import com.example.demo.service.repository.model.ReviewEntity;
 import org.apache.tomcat.jni.Library;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -135,5 +140,67 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(404).body(errorResponse);
     }
+
+
+    // --------------------
+    //        REVIEW
+    // --------------------{
+
+
+    @ExceptionHandler(DuplicateReviewException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateReview(DuplicateReviewException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(409).body(errorResponse);
+    }
+
+    @ExceptionHandler(UserHasNoReviewsException.class)
+    public ResponseEntity<ErrorResponse> handleUserHasNoReviews(UserHasNoReviewsException exception) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
+
+    @ExceptionHandler(NoReviewsFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoReviewsFound(NoReviewsFoundException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
+
+    @ExceptionHandler(ReviewNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleReviewNotFound(ReviewNotFoundException exception) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
+
+
+
+//    public ErrorResponse build404Body(Exception exception){
+//        ErrorResponse errorResponse = new ErrorResponse(
+//                Instant.now(),
+//                HttpStatus.NOT_FOUND.value(),
+//                HttpStatus.NOT_FOUND.getReasonPhrase(),
+//                exception.getMessage()
+//        );
+//        return errorResponse;
+//    }
 
 }

@@ -1,8 +1,6 @@
 package com.example.demo.rest.model.libraryEntry;
 
-import com.example.demo.service.repository.model.BookEntity;
 import com.example.demo.service.repository.model.ReadingStatus;
-import com.example.demo.service.repository.model.UserEntity;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Setter
 @Getter
-public class CreateLibraryEntryDTORequestBody {
+public class CreateLibraryEntryRequestBody {
 
     private Long id;
 
@@ -25,9 +23,6 @@ public class CreateLibraryEntryDTORequestBody {
     @NotNull(message = "Reading status cannot be empty")
     private ReadingStatus readingStatus;
 
-    private String review;
-
-    private int rating;
     /*
     Not accepting LocalDateTime in the request body. Instead, using the hibernate's @CreationTimestamp in the entity.
     We construct the dateAdded in the service, when we call .save() on the repository, hibernate creates the LocalDateTime.

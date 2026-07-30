@@ -1,7 +1,5 @@
 package com.example.demo.service;
 
-import com.example.demo.rest.exceptions.AllFieldsOfRequestBodyEmptyException;
-import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
@@ -14,9 +12,7 @@ import com.example.demo.service.repository.model.BookEntity;
 import com.example.demo.service.repository.model.LibraryEntryEntity;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,21 +20,19 @@ import java.util.Optional;
 public class LibraryEntryService {
 
     private final LibraryEntryRepository libraryRepository;
-    private final BookRepository bookRepository;
     private final UserRepository userRepository;
     private final BookService bookService;
     private final UserService userService;
 
     public LibraryEntryService(LibraryEntryRepository libraryRepository, BookRepository bookRepository, UserRepository userRepository, BookService bookService, UserService userService){
         this.libraryRepository = libraryRepository;
-        this.bookRepository= bookRepository;
         this.userRepository =userRepository;
         this.bookService = bookService;
         this.userService = userService;
     }
 
 
-    public LibraryEntryEntity createLibraryEntry(CreateLibraryEntryDTORequestBody libraryEntry) {
+    public LibraryEntryEntity createLibraryEntry(CreateLibraryEntryRequestBody libraryEntry) {
         //check if a library entry with the same book and user exists first, if so throw "user already has this book in library" exception.
         Long userId = libraryEntry.getUserId();
         Long bookId = libraryEntry.getBookId();
@@ -124,69 +118,69 @@ public class LibraryEntryService {
     }
 
 
-    public LibraryEntryEntity addOrUpdateReview(UpdateLibraryEntryReviewRequestBody requestBody, Long libraryEntryId) {
-        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
-        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
-
-        /*
-        --- I tried deleting the reviews like this but this did not work. I get 400 bad req. back if I set the req. body:
-                "review": ""
-                or empty.
-            Why does this not work?
-
-        if(requestBody.getReview().isEmpty()){
-            entity.setReview(null);
-            return libraryRepository.save(entity);
-        }
-        */
-
-
-        entity.setReview(requestBody.getReview());
-        return libraryRepository.save(entity);
-    }
-
-
-    public LibraryEntryEntity deleteReview(Long libraryEntryId){
-        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
-        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
-
-        entity.setReview(null);
-        return libraryRepository.save(entity);
-    }
-
-
-    /*
-        For updating rating, the rating can be unset (0 stars) or set (1, 2, 3, 4, 5 stars).
-        1: I hated it
-        2: I disliked it
-        3: It was okay, meh
-        4: It was good
-        5: It was exceptional
-                    0: Not rated yet
-
-        The default value of the rating is 0 (when it is left as null when adding a book to the library).
-        If a book has a rating of 0, it is UNRATED.
-
-        I want the user to be able to rate the book from 1-5, change their previous rating, and also clear their rating.
-        The rating will be a 5 star clickable stars. Maybe a separate button with the text "clear" to remove rating.
-        Do I need to do clearing the rating, and setting/updating the rating differently?
-     */
-    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRatingRequestBody requestBody, Long libraryEntryId) {
-        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
-        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
-
-        entity.setRating(requestBody.getRating());
-        return libraryRepository.save(entity);
-    }
-
-
-    public LibraryEntryEntity deleteRating(Long libraryEntryId){
-        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
-        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
-
-        entity.setRating(0);
-        return libraryRepository.save(entity);
-    }
+//    public LibraryEntryEntity addOrUpdateReview(UpdateLibraryEntryReviewRequestBody requestBody, Long libraryEntryId) {
+//        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+//        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+//
+//        /*
+//        --- I tried deleting the reviews like this but this did not work. I get 400 bad req. back if I set the req. body:
+//                "review": ""
+//                or empty.
+//            Why does this not work?
+//
+//        if(requestBody.getReview().isEmpty()){
+//            entity.setReview(null);
+//            return libraryRepository.save(entity);
+//        }
+//        */
+//
+//
+//        entity.setReview(requestBody.getReview());
+//        return libraryRepository.save(entity);
+//    }
+//
+//
+//    public LibraryEntryEntity deleteReview(Long libraryEntryId){
+//        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+//        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+//
+//        entity.setReview(null);
+//        return libraryRepository.save(entity);
+//    }
+//
+//
+//    /*
+//        For updating rating, the rating can be unset (0 stars) or set (1, 2, 3, 4, 5 stars).
+//        1: I hated it
+//        2: I disliked it
+//        3: It was okay, meh
+//        4: It was good
+//        5: It was exceptional
+//                    0: Not rated yet
+//
+//        The default value of the rating is 0 (when it is left as null when adding a book to the library).
+//        If a book has a rating of 0, it is UNRATED.
+//
+//        I want the user to be able to rate the book from 1-5, change their previous rating, and also clear their rating.
+//        The rating will be a 5 star clickable stars. Maybe a separate button with the text "clear" to remove rating.
+//        Do I need to do clearing the rating, and setting/updating the rating differently?
+//     */
+//    public LibraryEntryEntity addOrUpdateRating(UpdateLibraryEntryRatingRequestBody requestBody, Long libraryEntryId) {
+//        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+//        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+//
+//        entity.setRating(requestBody.getRating());
+//        return libraryRepository.save(entity);
+//    }
+//
+//
+//    public LibraryEntryEntity deleteRating(Long libraryEntryId){
+//        Optional<LibraryEntryEntity> optionalEntity = libraryRepository.findById(libraryEntryId);
+//        LibraryEntryEntity entity = optionalEntity.orElseThrow(() -> new LibraryEntryNotFoundException(libraryEntryId));
+//
+//        entity.setRating(0);
+//        return libraryRepository.save(entity);
+//    }
 
 
 

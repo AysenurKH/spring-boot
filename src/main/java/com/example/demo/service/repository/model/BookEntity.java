@@ -13,9 +13,12 @@ public class BookEntity {
 
     @Id //This marks the primary key of the db table.
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    //Tells postgresql to generate unique value automatically,
+    //Tells PostgreSQL to generate unique value automatically,
     //GenerationType.IDENTITY is auto increment generation.
     private Long id;
+
+    @Column(nullable = false)
+    private Long isbn;
 
     @Column(nullable = false, unique = true) //This indicates that the title column cannot be null and has to be unique.
     private String title;
