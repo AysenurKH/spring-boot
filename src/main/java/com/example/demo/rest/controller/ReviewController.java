@@ -4,7 +4,6 @@ import com.example.demo.rest.model.review.CreateReviewRequestBody;
 import com.example.demo.rest.model.review.ReviewDTO;
 import com.example.demo.rest.model.review.UpdateReviewRatingRequestBody;
 import com.example.demo.service.ReviewService;
-import com.example.demo.service.repository.ReviewRepository;
 import com.example.demo.service.repository.model.ReviewEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,13 +56,13 @@ public class ReviewController {
     }
 
 
-    @PatchMapping(("/{reviewId}"))
+    @PatchMapping(("/{reviewId}/updateRating"))
     public ResponseEntity<ReviewDTO> updateRating(@RequestBody UpdateReviewRatingRequestBody requestBody, @PathVariable Long reviewId){
         ReviewEntity entity = reviewService.updateRating(requestBody, reviewId);
         return ResponseEntity.status(200).body(new ReviewDTO(entity));
     }
 
-    @PatchMapping("/{reviewId}")
+    @PatchMapping("/{reviewId}/deleteRating")
     public ResponseEntity deleteRating(@PathVariable Long reviewId){
         ReviewEntity entity = reviewService.deleteRating(reviewId);
         return ResponseEntity.status(200).body(entity);
