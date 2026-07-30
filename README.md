@@ -14,8 +14,9 @@ Users can:
 
 
 ### TO-DO:
-- [ ] a user can add a book to their library only once.
-- [ ] when getting library entries of users: user id does not exist ---> user not found excp // user exists, doesn't have any books in library ---> another excp.
+- [x] a user can add a book to their library only once.
+- [ ] Add Author database table.
+- [x] when getting library entries of users: user id does not exist ---> user not found excp // user exists, doesn't have any books in library ---> another excp.
 - [ ] Use Flyway and set spring.jpa.hibernate.ddl-auto = validate.
 - [ ] Use @RestControllerAdvice (Or ControlelrAdvice?) to catch exceptions and return standardized error codes (404, 400, 409, etc.)
 - [ ] Add Redis cache.
