@@ -2,6 +2,8 @@ package com.example.demo.rest.controller;
 
 import com.example.demo.rest.model.author.AuthorDTO;
 import com.example.demo.rest.model.author.CreateAuthorRequestBody;
+import com.example.demo.rest.model.author.UpdateAuthorFullNameRequestBody;
+import com.example.demo.rest.model.author.UpdateAuthorNationalityCountry;
 import com.example.demo.service.AuthorService;
 import com.example.demo.service.repository.AuthorRepository;
 import com.example.demo.service.repository.model.AuthorEntity;
@@ -39,9 +41,21 @@ public class AuthorController {
     }
 
     @PostMapping
-    public ResponseEntity<AuthorDTO> createAuthor(CreateAuthorRequestBody requestBody){
+    public ResponseEntity<AuthorDTO> createAuthor(@RequestBody CreateAuthorRequestBody requestBody){
         AuthorEntity entity = authorService.createAuthor(requestBody);
         return ResponseEntity.status(201).body(new AuthorDTO(entity));
+    }
+
+    @PatchMapping("/updateName/{id}")
+    public ResponseEntity<AuthorDTO> updateAuthorName(@RequestBody UpdateAuthorFullNameRequestBody requestBody, @PathVariable Long id) {
+        AuthorEntity entity = authorService.updateAuthorName(requestBody, id);
+        return ResponseEntity.status(200).body(new AuthorDTO(entity));
+    }
+
+    @PatchMapping("/updateNationality/{id}")
+    public ResponseEntity<AuthorDTO> updateAuthorNationality(@RequestBody UpdateAuthorNationalityCountry requestBody, @PathVariable Long id) {
+        AuthorEntity entity = authorService.updateAuthorNationality(requestBody, id);
+        return ResponseEntity.status(200).body(new AuthorDTO(entity));
     }
 
 }
