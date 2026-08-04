@@ -5,6 +5,7 @@ import com.example.demo.rest.exceptions.book.DuplicateBookException;
 import com.example.demo.rest.model.book.CreateBookRequestBody;
 import com.example.demo.rest.model.book.UpdateBookRequestBody;
 import com.example.demo.service.repository.BookRepository;
+import com.example.demo.service.repository.model.AuthorEntity;
 import com.example.demo.service.repository.model.BookEntity;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +16,11 @@ import java.util.Optional;
 public class BookService {
 
     private final BookRepository bookRepository;
+    private final AuthorService authorService;
 
-    public BookService(BookRepository bookRepository) {
+    public BookService(BookRepository bookRepository, AuthorService authorService) {
         this.bookRepository = bookRepository;
+        this.authorService= authorService;
     }
 
     public BookEntity addBook(CreateBookRequestBody book) {
@@ -25,7 +28,9 @@ public class BookService {
             throw new DuplicateBookException();
         }
 
-        BookEntity bookEntityToBeAdded = new BookEntity(book);
+        AuthorEntity author = authorService.getAuthorById(book.getAuthorId());
+
+        BookEntity bookEntityToBeAdded = new BookEntity(book, author);
         return bookRepository.save(bookEntityToBeAdded);
     }
 
@@ -63,7 +68,8 @@ public class BookService {
         // therefore trigger an update instead of an insert?: ---> YES IT WILL BE!
         //bookEntityToBeUpdated.setId(newBookEntity.getId());
 
-        bookEntityToBeUpdated.setAuthor(newBookCreateBookRequestBody.getAuthor());
+        AuthorEntity authorEntity = authorService.getAuthorById(newBookCreateBookRequestBody.getAuthorId());
+        bookEntityToBeUpdated.setAuthor(authorEntity);
         bookEntityToBeUpdated.setTitle(newBookCreateBookRequestBody.getTitle());
         bookEntityToBeUpdated.setPageNumber(newBookCreateBookRequestBody.getPageNumber());
         bookEntityToBeUpdated.setPublicationYear(newBookCreateBookRequestBody.getPublicationYear());
@@ -89,7 +95,7 @@ public class BookService {
          */
 
         // If all fields in the req body are omitted then we throw an exception
-        if (newUpdateBookRequestBody.getAuthor() == null &&
+        if (newUpdateBookRequestBody.getAuthorId() == null &&
                 newUpdateBookRequestBody.getTitle() == null &&
                 newUpdateBookRequestBody.getPageNumber() == 0 &&
                 newUpdateBookRequestBody.getPublicationYear() == 0) {
@@ -97,8 +103,9 @@ public class BookService {
         }
 
 
-        if (newUpdateBookRequestBody.getAuthor() != null) {
-            existingBookEntity.setAuthor(newUpdateBookRequestBody.getAuthor());
+        if (newUpdateBookRequestBody.getAuthorId() != null) {
+            AuthorEntity authorEntity = authorService.getAuthorById(newUpdateBookRequestBody.getAuthorId());
+            existingBookEntity.setAuthor(authorEntity);
         }
         if(newUpdateBookRequestBody.getTitle() != null) {
             existingBookEntity.setTitle(newUpdateBookRequestBody.getTitle());

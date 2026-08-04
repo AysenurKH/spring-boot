@@ -20,7 +20,7 @@ public class CreateBookRequestBody {
     private String title;
 
     @NotNull(message = "Book author cannot be empty")
-    private int authorId;
+    private Long authorId;
 
     @NotNull(message = "Book page number cannot be empty")
     private int pageNumber;
