@@ -6,7 +6,7 @@
   - ✔️ Add books to their library -> Each user in the users table has "books in library"
   	column where I can have a foreign key array to the books table.
   - ✔️ Add, edit, and delete books to/from their library.
-  - ✔️ Mark books as WANT_TO_READ, READING, FINISHED, or ABANDONED.
+  - ✔️ Mark books as `WANT_TO_READ`, `READING`, `FINISHED`, or `ABANDONED`.
   - ✔️ Record their rating and review.
   - ❌ Search and filter books.
   - ❌ Organize books by author and genre.
@@ -15,15 +15,22 @@
 
 ### TO-DO:
 - ✔️ a user can add a book to their library only once.
-- ❌ Add Author database table.
+- ✔️ Add Author database table.
 - ✔️ when getting library entries of users: user id does not exist ---> user not found excp // user exists, doesn't have any books in library ---> another excp.
 - ❌ Use Flyway and set spring.jpa.hibernate.ddl-auto = validate.
-- ❌ Use @RestControllerAdvice (Or ControlelrAdvice?) to catch exceptions and return standardized error codes (404, 400, 409, etc.)
+- ✔️ Use` @RestControllerAdvice` (Or `ControllerAdvice`?) to catch exceptions and return standardized error codes (`404`, `400`, `409`, etc.)
 - ❌ Add Redis cache.
 
+#### Repetetive Service Methods:
+- ❌ Maybe change the repetetive code inside the services by calling service's own methods using this.method():
+
+		`public AuthorEntity updateAuthorName(UpdateAuthorFullNameRequestBody requestBody, Long id){
+		AuthorEntity entity = this.getAuthorById(id);
+		... }`
+
 #### Updating ReadingStatus:
-- ❌ if the reading status is changed from WANT_TO_READ --> CURRENTLY_READING : update startedAt LocalTimeDate.
-- ❌ if the reading status is changed from CURRENTLY_READING --> FINISHED : update finishedAt LocalTimeDate.
+- ❌ if the reading status is changed from` WANT_TO_READ --> CURRENTLY_READING` : `update startedAt LocalTimeDate`.
+- ❌ if the reading status is changed from `CURRENTLY_READING --> FINISHED` : `update finishedAt LocalTimeDate`.
 
 #### Validations:
 - ❌ add request body validations.
@@ -43,6 +50,6 @@
 
 #### CRUD for libraryEntry
 - ✔️ Get all books in entire system.
-- ✔️ Create library entry: provide userid and bookid in req body.
+- ✔️ Create library entry: provide `userId` and `bookId` in req body.
 - ✔️ Fetch all books in a user's library.
-- ✔️ Get all libEntries: filter by userId.
+- ✔️ Get all libEntries: filter by `userId`.
