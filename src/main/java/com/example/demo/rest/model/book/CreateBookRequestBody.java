@@ -19,13 +19,13 @@ public class CreateBookRequestBody {
     @NotBlank(message = "Book title cannot be empty")
     private String title;
 
-    @NotBlank(message = "Book author cannot be empty")
-    private String author;
+    @NotNull(message = "Book author cannot be empty")
+    private int authorId;
 
-    @NotEmpty(message = "Book page number cannot be empty")
+    @NotNull(message = "Book page number cannot be empty")
     private int pageNumber;
 
-    @NotEmpty(message = "Book publication year cannot be empty")
+    @NotNull(message = "Book publication year cannot be empty")
     private int publicationYear;
 
     @NotNull(message = "Book genre cannot be empty")

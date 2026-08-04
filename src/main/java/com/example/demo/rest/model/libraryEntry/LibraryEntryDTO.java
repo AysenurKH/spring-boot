@@ -14,8 +14,6 @@ public record LibraryEntryDTO(
         String username,
         BookDTO bookDTO,
         ReadingStatus readingStatus,
-//        String review,
-//        int rating,
         LocalDateTime dateAdded,
         LocalDateTime startedAt,
         LocalDateTime finishedAt) {
@@ -27,8 +25,6 @@ public record LibraryEntryDTO(
                 libraryEntryEntity.getUser().getUsername(),
                 new BookDTO(libraryEntryEntity.getBook()),
                 libraryEntryEntity.getReadingStatus(),
-//                libraryEntryEntity.getReview(),
-//                libraryEntryEntity.getRating(),
                 libraryEntryEntity.getDateAdded(),
                 libraryEntryEntity.getStartedAt(),
                 libraryEntryEntity.getFinishedAt());

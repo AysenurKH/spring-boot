@@ -11,7 +11,7 @@ public class UpdateBookRequestBody {
     private Long id;
     private Long isbn;
     private String title;
-    private String author;
+    private int authorId;
     private int pageNumber;
     private int publicationYear;
     private Genre genre;

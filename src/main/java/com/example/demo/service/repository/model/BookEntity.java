@@ -23,8 +23,9 @@ public class BookEntity {
     @Column(nullable = false, unique = true) //This indicates that the title column cannot be null and has to be unique.
     private String title;
 
-    @Column(nullable = false)
-    private String author;
+    @ManyToOne
+    @JoinColumn(name="authorId", nullable = false)
+    private AuthorEntity author;
 
     @Column(nullable = false)
     private int pageNumber;
@@ -36,7 +37,7 @@ public class BookEntity {
     @Column(name = "genre", nullable = true)
     private Genre genre;
 
-    public BookEntity(String title, String author, int pageNumber, int publicationYear, Genre genre) {
+    public BookEntity(String title, AuthorEntity author, int pageNumber, int publicationYear, Genre genre) {
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
@@ -44,9 +45,9 @@ public class BookEntity {
         this.genre = genre;
     }
 
-    public BookEntity(CreateBookRequestBody createBookRequestBody) {
+    public BookEntity(CreateBookRequestBody createBookRequestBody, AuthorEntity author) {
         this.title = createBookRequestBody.getTitle();
-        this.author = createBookRequestBody.getAuthor();
+        this.author = author;
         this.pageNumber = createBookRequestBody.getPageNumber();
         this.publicationYear = createBookRequestBody.getPublicationYear();
         this.genre = createBookRequestBody.getGenre();
