@@ -30,8 +30,8 @@
 		... }`
 
 #### Updating ReadingStatus:
-- ❌ if the reading status is changed from` WANT_TO_READ --> CURRENTLY_READING` : `update startedAt LocalTimeDate`.
-- ❌ if the reading status is changed from `CURRENTLY_READING --> FINISHED` : `update finishedAt LocalTimeDate`.
+- ✔️ if the reading status is changed from` WANT_TO_READ --> CURRENTLY_READING` : `update startedAt LocalTimeDate`.
+- ✔️ if the reading status is changed from `CURRENTLY_READING --> FINISHED` : `update finishedAt LocalTimeDate`.
 
 #### Updating ReadingStatus:
 - ✔️ ~~Right now, users can review books that are not in their Library.~~ Fix this so that users can only review books that exists in their library as a libraryEntry.

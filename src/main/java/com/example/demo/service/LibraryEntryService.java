@@ -10,9 +10,11 @@ import com.example.demo.service.repository.LibraryEntryRepository;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.BookEntity;
 import com.example.demo.service.repository.model.LibraryEntryEntity;
+import com.example.demo.service.repository.model.ReadingStatus;
 import com.example.demo.service.repository.model.UserEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -112,6 +114,15 @@ public class LibraryEntryService {
             throw new AllFieldsOfRequestBodyEmptyException();
         }
         */
+        if(existingEntity.getReadingStatus().equals(ReadingStatus.WANT_TO_READ) && requestBody.getReadingStatus().equals(ReadingStatus.CURRENTLY_READING)){
+            //update startedAt
+            existingEntity.setStartedAt(LocalDateTime.now());
+        }
+
+        if(existingEntity.getReadingStatus().equals(ReadingStatus.CURRENTLY_READING) && requestBody.getReadingStatus().equals(ReadingStatus.FINISHED)){
+            //update finishedAt
+            existingEntity.setFinishedAt(LocalDateTime.now());
+        }
 
         existingEntity.setReadingStatus(requestBody.getReadingStatus());
         return libraryRepository.save(existingEntity);
