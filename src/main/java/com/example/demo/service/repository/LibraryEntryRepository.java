@@ -13,4 +13,5 @@ public interface LibraryEntryRepository extends JpaRepository<LibraryEntryEntity
     List<LibraryEntryEntity> book(BookEntity book);
     Optional<LibraryEntryEntity> findByBook_IdAndUser_Id(Long bookId, Long userId);
     List<LibraryEntryEntity> findLibraryEntryEntitiesByUser_Id(Long userId);
+    boolean existsByUser_IdAndBook_Id(Long userId, Long bookId);
 }

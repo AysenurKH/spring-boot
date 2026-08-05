@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForBookReviewedNotFoundException;
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
 import com.example.demo.rest.exceptions.review.DuplicateReviewException;
 import com.example.demo.rest.exceptions.review.NoReviewsFoundException;
 import com.example.demo.rest.exceptions.review.ReviewNotFoundException;
@@ -7,6 +9,7 @@ import com.example.demo.rest.exceptions.review.UserHasNoReviewsException;
 import com.example.demo.rest.exceptions.user.UserNotFoundException;
 import com.example.demo.rest.model.review.CreateReviewRequestBody;
 import com.example.demo.rest.model.review.UpdateReviewRatingRequestBody;
+import com.example.demo.service.repository.LibraryEntryRepository;
 import com.example.demo.service.repository.ReviewRepository;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.BookEntity;
@@ -24,13 +27,15 @@ public class ReviewService {
     private final BookService bookService;
     private final UserService userService;
     private final UserRepository userRepository;
+    private final LibraryEntryRepository libraryEntryRepository;
 
 
-    public ReviewService(ReviewRepository reviewRepository, BookService bookService, UserService userService, UserRepository userRepository){
+    public ReviewService(ReviewRepository reviewRepository, BookService bookService, UserService userService, UserRepository userRepository, LibraryEntryRepository libraryEntryRepository){
         this.reviewRepository=reviewRepository;
         this.bookService = bookService;
         this.userService = userService;
         this.userRepository=userRepository;
+        this.libraryEntryRepository = libraryEntryRepository;
     }
 
 
@@ -42,6 +47,11 @@ public class ReviewService {
         Optional<ReviewEntity> optionalReview = reviewRepository.findByBook_idAndUser_Id(bookId, userId);
         if(optionalReview.isPresent()){
             throw new DuplicateReviewException(bookId, userId);
+        }
+
+        // Checking to see if the user has the book in their library before they can create a review
+        if(!libraryEntryRepository.existsByUser_IdAndBook_Id(requestBody.getUserId(), requestBody.getBookId())){
+            throw new LibraryEntryForBookReviewedNotFoundException(requestBody.getUserId(), requestBody.getBookId());
         }
 
         BookEntity bookEntity = bookService.getBookById(requestBody.getBookId());

@@ -3,6 +3,7 @@ import com.example.demo.rest.exceptions.author.AuthorNotFoundException;
 import com.example.demo.rest.exceptions.author.NoAuthorsInDatabaseException;
 import com.example.demo.rest.exceptions.book.BookNotFoundException;
 import com.example.demo.rest.exceptions.book.DuplicateBookException;
+import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForBookReviewedNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryForUserNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.LibraryEntryNotFoundException;
 import com.example.demo.rest.exceptions.libraryEntity.UserAlreadyHasBookInLibraryException;
@@ -134,6 +135,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(LibraryEntryNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleLibraryEntryNotFound(LibraryEntryNotFoundException exception){
+        ErrorResponse errorResponse = new ErrorResponse(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                exception.getMessage()
+        );
+        return ResponseEntity.status(404).body(errorResponse);
+    }
+
+    @ExceptionHandler(LibraryEntryForBookReviewedNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleLibraryEntryForBookReviewedNotFound (LibraryEntryForBookReviewedNotFoundException exception){
         ErrorResponse errorResponse = new ErrorResponse(
                 Instant.now(),
                 HttpStatus.NOT_FOUND.value(),
