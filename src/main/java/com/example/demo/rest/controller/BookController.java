@@ -46,9 +46,9 @@ public class BookController {
 
     //POST REQUEST --> @PostMapping.
     //@RequestBody is used to pass objects into the req body.
-    @PostMapping //WHEN THE AUTHOR IS ALREADY IN DB:
-    public ResponseEntity<BookDTO> createBookWithAuthorId(@RequestBody @Valid CreateBookRequestBody book, Long authorId) {
-        BookEntity bookEntitySavedToDb = bookService.createBookWithAuthorId(book, authorId);
+    @PostMapping // AuthorId is in the req.body
+    public ResponseEntity<BookDTO> createBookWithAuthorId(@RequestBody @Valid CreateBookRequestBody book) {
+        BookEntity bookEntitySavedToDb = bookService.createBookWithAuthorId(book);
         BookDTO bookDTO = new BookDTO(bookEntitySavedToDb);
         return  status(201).body(bookDTO);
     }

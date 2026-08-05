@@ -23,14 +23,15 @@ public class BookService {
         this.authorService= authorService;
     }
 
-    public BookEntity createBookWithAuthorId(CreateBookRequestBody book, Long authorId) {
+    // AuthorId is in the request body
+    public BookEntity createBookWithAuthorId(CreateBookRequestBody book) {
         if (bookRepository.existsByTitle(book.getTitle())) {
             throw new DuplicateBookException();
         }
         // check if author exists in db, if so save the book with that author's id
         // if not: create author in DB, save the book using the new author id
 
-        AuthorEntity author = authorService.getAuthorById(authorId);
+        AuthorEntity author = authorService.getAuthorById(book.getAuthorId());
 
         BookEntity bookEntityToBeAdded = new BookEntity(book, author);
         return bookRepository.save(bookEntityToBeAdded);

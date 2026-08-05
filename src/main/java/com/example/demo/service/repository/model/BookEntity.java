@@ -37,7 +37,8 @@ public class BookEntity {
     @Column(name = "genre", nullable = true)
     private Genre genre;
 
-    public BookEntity(String title, AuthorEntity author, int pageNumber, int publicationYear, Genre genre) {
+    public BookEntity(Long isbn, String title, AuthorEntity author, int pageNumber, int publicationYear, Genre genre) {
+        this.isbn = isbn;
         this.title = title;
         this.author = author;
         this.pageNumber = pageNumber;
@@ -46,6 +47,7 @@ public class BookEntity {
     }
 
     public BookEntity(CreateBookRequestBody createBookRequestBody, AuthorEntity author) {
+        this.isbn = createBookRequestBody.getIsbn();
         this.title = createBookRequestBody.getTitle();
         this.author = author;
         this.pageNumber = createBookRequestBody.getPageNumber();

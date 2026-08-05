@@ -21,8 +21,9 @@
 - ✔️ Use` @RestControllerAdvice` (Or `ControllerAdvice`?) to catch exceptions and return standardized error codes (`404`, `400`, `409`, etc.)
 - ❌ Add Redis cache.
 
-#### Repetetive Service Methods:
-- ❌ Maybe change the repetetive code inside the services by calling service's own methods using this.method():
+
+#### Repetitive Service Methods:
+- ❌ Maybe change the repetitive code inside the services by calling service's own methods using this.method():
 
 		`public AuthorEntity updateAuthorName(UpdateAuthorFullNameRequestBody requestBody, Long id){
 		AuthorEntity entity = this.getAuthorById(id);
@@ -31,6 +32,9 @@
 #### Updating ReadingStatus:
 - ❌ if the reading status is changed from` WANT_TO_READ --> CURRENTLY_READING` : `update startedAt LocalTimeDate`.
 - ❌ if the reading status is changed from `CURRENTLY_READING --> FINISHED` : `update finishedAt LocalTimeDate`.
+
+#### Updating ReadingStatus:
+- ❌ Right now, users can review books that are not in their Library. Fix this so that users can only review books that exists in their library as a libraryEntry.
 
 #### Validations:
 - ❌ add request body validations.
