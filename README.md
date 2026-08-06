@@ -45,6 +45,8 @@
 
 #### Spring Security:
 - ❌ Implement login, authentication and authorization.
+- ❌ Add roles to users.
+- ❌ Spring boot uses sessions to handle logins by default, change it into JWT for statelessness (what a word).
 - ✔️ Password hashing.
 
 #### Testing:
