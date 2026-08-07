@@ -18,14 +18,12 @@ public class UserEntity {
     private Long id;
 
     @Column (nullable = false, unique = true)
-    @Size (min=4, max = 20, message = "Username must be between 4 and 20 characters")
     private String username;
 
     @Column (nullable = false, unique = true)
     private String email;
 
     @Column (nullable = false)
-    @Size (min=6, message = "Password must be at least 5 characters.")
     private String password;
 
     public UserEntity(Long id, String username, String email, String password) {
