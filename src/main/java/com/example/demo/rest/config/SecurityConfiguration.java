@@ -7,7 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 
 @Configuration
-public class PasswordHashing {
+public class SecurityConfiguration {
 
     @Bean
     public PasswordEncoder passwordEncoder(){

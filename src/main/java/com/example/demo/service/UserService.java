@@ -8,6 +8,10 @@ import com.example.demo.rest.model.user.CreateUserRequestBody;
 import com.example.demo.rest.model.user.UpdateUserRequestBody;
 import com.example.demo.service.repository.UserRepository;
 import com.example.demo.service.repository.model.UserEntity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +19,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService  {
+public class UserService implements UserDetailsService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -107,5 +111,19 @@ public class UserService  {
 
     public void deleteAllUsers(){
         userRepository.deleteAll();
+    }
+
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        UserEntity user = userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("Username not found: " + username));
+        /*
+        This is Spring Security's built-in user
+         */
+        return User.builder()
+                .username(user.getUsername())
+                .password(user.getPassword())
+                //.roles(user.getRole())
+                .build();
     }
 }
