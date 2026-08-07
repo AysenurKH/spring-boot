@@ -13,7 +13,7 @@
   - ✔️ Track reading progress.
 
 
-### TO-DO:
+### GENERAL TO-DO:
 - ✔️ a user can add a book to their library only once.
 - ✔️ Add Author database table.
 - ✔️ when getting library entries of users: user id does not exist ---> user not found excp // user exists, doesn't have any books in library ---> another excp.
@@ -45,10 +45,11 @@
 
 #### Spring Security:
 - ❌ Implement login, authentication and authorization.
-- ❌ Add roles to users.
+- ❌ Add `role` field to the UserEntity, choose between `String` or `enum` type.
 - ❌ Spring boot uses sessions to handle logins by default, change it into JWT for statelessness (what a word).
 - ✔️ Password hashing.
-- ❌ Right now, any logged in user can access other users' libraries with "`?userID=6`" as long as they have `userId` information. I want the users to be able to see each other's profiles. However, they should not be able to edit each other's libraries. Make sure that adding, removing, updating `LibraryEntry` and `Review` can only be done after being logged in.
+- ❌ Right now, any logged-in user can access other users' libraries with "`?userID=6`" as long as they have `userId` information. I want the users to be able to see each other's profiles. However, they should not be able to edit each other's libraries. Make sure that adding, removing, updating `LibraryEntry` and `Review` can only be done after being logged in.
+
 
 #### Testing:
 - ❌ Write unit tests.
