@@ -2,6 +2,7 @@ package com.example.demo.rest.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,8 +25,12 @@ public class SecurityConfiguration {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authorize  -> authorize
-                        .requestMatchers("/books").hasRole("ADMIN")
-                .anyRequest().authenticated())
+                        .requestMatchers(HttpMethod.POST, "/books").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/books").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/books").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/books").hasRole("ADMIN")
+                        ///////////////////////////////////////////////////////
+                        .anyRequest().authenticated())
                 .formLogin(withDefaults());
         return http.build();
 

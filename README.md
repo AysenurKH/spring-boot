@@ -21,6 +21,10 @@
 - ✔️ Use` @RestControllerAdvice` (Or `ControllerAdvice`?) to catch exceptions and return standardized error codes (`404`, `400`, `409`, etc.)
 - ❌ Add Redis cache.
 
+#### Frontend:
+- ❌ Add Thymeleaf template engine to have a frontend that can run simultaneously with the Spring Boot backend.
+- ❌ Works out of the box, eays to demonstrate project quickly by cloning repository.
+- 
 
 #### Repetitive Service Methods:
 - ❌ Maybe change the repetitive code inside the services by calling service's own methods using this.method():
