@@ -19,14 +19,13 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http.authorizeHttpRequests(authorize  -> authorize .
-                // "auth.anyRequest()" --> Creates an authorization rule that applies to any HTTP request that hasn't already matched an earlier rule.
-                        anyRequest().
-                // ".authenticated()" --> For the requests we just selected, require an authenticated user. anyRequest().authenticated(): require auth. user for ant request.
-                        authenticated())
+        http
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(authorize  -> authorize
+                        .requestMatchers("/books").hasRole("ADMIN")
+                .anyRequest().authenticated())
                 .formLogin(withDefaults());
         return http.build();
 

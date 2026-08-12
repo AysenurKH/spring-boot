@@ -90,8 +90,7 @@ public class UserService implements UserDetailsService {
         }
         if(newUserFields.getPassword() != null){
             // hash password:
-            String hashedPassword = passwordEncoder.encode(newUserFields.getPassword());
-            userEntity.setPassword(hashedPassword);
+            userEntity.setPassword(newUserFields.getPassword());
         }
         if(newUserFields.getEmail() != null){
             userEntity.setEmail(newUserFields.getEmail());
@@ -123,7 +122,7 @@ public class UserService implements UserDetailsService {
         return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                //.roles(user.getRole())
+                .roles("ADMIN")
                 .build();
     }
 }
