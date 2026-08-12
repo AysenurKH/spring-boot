@@ -122,7 +122,7 @@ public class UserService implements UserDetailsService {
         return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .roles("ADMIN")
+                .roles(user.getRole())
                 .build();
     }
 }

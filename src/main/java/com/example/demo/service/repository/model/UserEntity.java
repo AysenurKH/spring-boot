@@ -24,13 +24,17 @@ public class UserEntity {
     private String email;
 
     @Column (nullable = false)
+    private String role;
+
+    @Column (nullable = false)
     private String password;
 
-    public UserEntity(Long id, String username, String email, String password) {
+    public UserEntity(Long id, String username, String email, String password, String role) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
+        this.role = role;
     }
 
     public UserEntity(CreateUserRequestBody createUserRequestBody) {
@@ -38,6 +42,7 @@ public class UserEntity {
         this.username = createUserRequestBody.getUsername();
         this.email = createUserRequestBody.getEmail();
         this.password = createUserRequestBody.getPassword();
+        this.role = createUserRequestBody.getRole();
     }
 
     public UserEntity(){}

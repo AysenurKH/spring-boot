@@ -45,7 +45,7 @@
 
 #### Spring Security:
 - ❌ Implement login, authentication and authorization.
-- ❌ Add `role` field to the UserEntity, choose between `String` or `enum` type.
+- ✔️ Add `role` field to the UserEntity, choose between `String` or ~~`enum`~~ type.
 - ❌ Spring boot uses sessions to handle logins by default, change it into JWT for statelessness (what a word).
 - ✔️ Password hashing.
 - ❌ Right now, any logged-in user can access other users' libraries with "`?userID=6`" as long as they have `userId` information. I want the users to be able to see each other's profiles. However, they should not be able to edit each other's libraries. Make sure that adding, removing, updating `LibraryEntry` and `Review` can only be done after being logged in.

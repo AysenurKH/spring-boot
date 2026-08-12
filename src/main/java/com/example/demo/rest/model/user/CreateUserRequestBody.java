@@ -18,6 +18,8 @@ public class CreateUserRequestBody {
     @NotBlank(message = "Email cannot be empty")
     private String email;
 
+    private String role;
+
     @NotBlank(message = "Password cannot be empty")
     @Size(min=5, message = "Password must be at least 5 characters.")
     private String password;
