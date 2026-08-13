@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+</head>
+
+
+<body>
+    <h1>All Books</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Genre</th>
+            <th>Length</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="book : ${allBooksFromDatabase}">
+            <td th:text="${book.title}">Example title</td>
+            <td th:text="${book.publicationYear}">2025</td>
+            <td th:text="${book.genre}">SCIENCE_FICTION</td>
+            <td th:text="${book.pageNumber}">Page Number</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -24,6 +24,14 @@
 #### Frontend:
 - ❌ Add Thymeleaf template engine to have a frontend that can run simultaneously with the Spring Boot backend.
 - ❌ Works out of the box, eays to demonstrate project quickly by cloning repository.
+- ❌ To begin with, display all books in an HTML table in `/books`.
+- ❌ Show details of one book in `/books/{id}`.
+- ❌ Implement edit book frontend page.
+- ❌ Implement delete book front end page.
+- ❌ List user's library entries.
+- ❌ Add navigation, layout, and CSS.
+- ❌ Add form for `/POST`, `/PUT`, `/PATCH` requests, e.g. `/books/create` form for adding a book.
+- ❌ Learn about `redirect:`.
 - 
 
 #### Repetitive Service Methods:
